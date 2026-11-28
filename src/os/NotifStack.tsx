@@ -2,8 +2,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { Glass } from "../ui/Glass";
 import { spring } from "../ui/motion";
-import s from "./NotifCard.module.css";
 import { dismissNotif, NotifCard, Swipeable } from "./NotifCard";
+import s from "./NotifCard.module.css";
 import type { Notif } from "./store";
 
 const STACK_FROM = 3;

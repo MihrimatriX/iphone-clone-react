@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { whoosh } from "../../lib/sound";
 import { cx, fmtTime } from "../../lib/util";
-import { useOS, type Msg, type Thread } from "../../os/store";
+import { type Msg, type Thread, useOS } from "../../os/store";
 import { AppFrame } from "../../ui/AppFrame";
 import { Avatar } from "../../ui/Avatar";
 import { Glass } from "../../ui/Glass";
@@ -33,6 +33,7 @@ export function Conversation({ thread, onBack }: { thread: Thread; onBack: () =>
   const [draft, setDraft] = useState("");
   const [typing, setTyping] = useState(false);
   const end = useRef<HTMLDivElement>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: these are triggers: scroll down when a bubble or the typing dots appear.
   useEffect(() => {
     // Block body on purpose: newer Chrome returns a Promise from scrollIntoView, which React would treat as a cleanup.
     end.current?.scrollIntoView({ block: "end", behavior: "smooth" });
@@ -71,6 +72,7 @@ export function Conversation({ thread, onBack }: { thread: Thread; onBack: () =>
             const lastOfGroup = thread.msgs[i + 1]?.me !== m.me;
             return (
               <motion.div
+                // biome-ignore lint/suspicious/noArrayIndexKey: messages are append-only, so an index never moves to another message.
                 key={`${m.at}-${i}`}
                 className={cx(s.bubble, m.me ? s.me : s.them, lastOfGroup && s.tail)}
                 initial={{ opacity: 0, y: 24, scale: 0.85 }}
@@ -83,8 +85,17 @@ export function Conversation({ thread, onBack }: { thread: Thread; onBack: () =>
             );
           })}
           {typing && (
-            <motion.div key="typing" className={cx(s.bubble, s.them, s.tail, s.typing)} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} aria-label="Yazıyor">
-              <i /><i /><i />
+            <motion.div
+              key="typing"
+              className={cx(s.bubble, s.them, s.tail, s.typing)}
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.6 }}
+              aria-label="Yazıyor"
+            >
+              <i />
+              <i />
+              <i />
             </motion.div>
           )}
         </AnimatePresence>

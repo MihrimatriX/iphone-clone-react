@@ -1,7 +1,7 @@
 import { Html } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo, useRef, type ReactNode, type RefObject } from "react";
-import { Matrix4, type Group } from "three";
+import { type ReactNode, type RefObject, Suspense, useEffect, useMemo, useRef } from "react";
+import { type Group, Matrix4 } from "three";
 import { useOS } from "../os/store";
 import { PHONE, PX, REFLECTION_ONLY, roundedRect, SCREEN, SCREEN_LAYER } from "./geometry";
 import { HardwareButtons } from "./HardwareButtons";
@@ -40,6 +40,7 @@ export function Phone({ screen, portal, onLoad }: { screen: ReactNode; portal: R
   usePinnedRasterWhileMoving(layer);
   const invalidate = useThree(s => s.invalidate);
   const glow = useOS(s => (s.screenOn ? s.brightness : 0));
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `glow` is a trigger: redraw the demand-driven canvas when the screen dims.
   useEffect(() => invalidate(), [glow, invalidate]);
   const screenHole = useMemo(() => roundedRect(SCREEN.w, SCREEN.h, SCREEN.radius), []);
 

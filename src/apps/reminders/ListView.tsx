@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useState, type CSSProperties } from "react";
+import { type CSSProperties, useState } from "react";
 import { haptic } from "../../lib/haptics";
 import { cx, isoDate } from "../../lib/util";
-import { useOS, type Reminder, type ReminderList } from "../../os/store";
+import { type Reminder, type ReminderList, useOS } from "../../os/store";
 import { AppFrame } from "../../ui/AppFrame";
 import { Icon } from "../../ui/icons";
 import { dueLabel, LISTS, SMART, type SmartId } from "./lists";
@@ -62,7 +62,13 @@ export function ListView({ view, onBack }: { view: View; onBack: () => void }) {
             const overdue = !r.done && r.due !== null && r.due < today;
             return (
               <motion.li key={r.id} className={s.item} layout exit={{ opacity: 0, height: 0 }}>
-                <button role="checkbox" aria-checked={checked} aria-label={r.text} className={cx(s.check, checked && s.checked)} onClick={() => toggle(r)} />
+                <button
+                  role="checkbox"
+                  aria-checked={checked}
+                  aria-label={r.text}
+                  className={cx(s.check, checked && s.checked)}
+                  onClick={() => toggle(r)}
+                />
                 <span className={cx(s.text, checked && s.struck)}>
                   {r.text}
                   <small className={overdue ? s.overdue : undefined}>
@@ -81,7 +87,9 @@ export function ListView({ view, onBack }: { view: View; onBack: () => void }) {
       </ul>
       {items.length === 0 && <p className={s.empty}>Hatırlatıcı yok</p>}
       {view.id === "done" && items.length > 0 && (
-        <button className={s.clear} onClick={clearDone}>Tümünü Temizle</button>
+        <button className={s.clear} onClick={clearDone}>
+          Tümünü Temizle
+        </button>
       )}
       <NewReminder
         open={adding}

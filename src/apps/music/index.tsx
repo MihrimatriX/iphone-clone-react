@@ -1,18 +1,18 @@
-import { useOS } from "../../os/store";
 import { fmtDuration, useNow } from "../../lib/util";
+import { useOS } from "../../os/store";
 import { AppFrame } from "../../ui/AppFrame";
 import { Glass } from "../../ui/Glass";
 import { Icon } from "../../ui/icons";
 import { Slider } from "../../ui/Slider";
 import { musicPosition, skip, togglePlay } from "./engine";
 import s from "./Music.module.css";
-import { trackDuration, tracks } from "./tracks";
+import { trackAt, trackDuration, tracks } from "./tracks";
 
 export default function Music() {
   const music = useOS(st => st.music);
   const volume = useOS(st => st.volume);
   useNow(250); // progress bar refresh
-  const track = tracks[music.track] ?? tracks[0]!;
+  const track = trackAt(music.track);
   const duration = trackDuration(track);
   const position = Math.min(musicPosition(), duration);
   const playTrack = (index: number) => useOS.setState({ music: { track: index, playing: true } });
@@ -27,7 +27,14 @@ export default function Music() {
           <b>{track.title}</b>
           <span>{track.artist}</span>
         </div>
-        <div className={s.progress} role="progressbar" aria-valuemin={0} aria-valuemax={Math.round(duration)} aria-valuenow={Math.round(position)} aria-label="Çalma ilerlemesi">
+        <div
+          className={s.progress}
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={Math.round(duration)}
+          aria-valuenow={Math.round(position)}
+          aria-label="Çalma ilerlemesi"
+        >
           <i style={{ width: `${(position / duration) * 100}%` }} />
         </div>
         <div className={s.times}>
@@ -35,11 +42,15 @@ export default function Music() {
           <span>-{fmtDuration((duration - position) * 1000)}</span>
         </div>
         <div className={s.controls}>
-          <button aria-label="Önceki parça" onClick={() => skip(-1)}><Icon name="prev" size={34} /></button>
+          <button aria-label="Önceki parça" onClick={() => skip(-1)}>
+            <Icon name="prev" size={34} />
+          </button>
           <Glass interactive shape="circle" className={s.play} aria-label={music.playing ? "Duraklat" : "Oynat"} onClick={togglePlay}>
             <Icon name={music.playing ? "pause" : "play"} size={38} />
           </Glass>
-          <button aria-label="Sonraki parça" onClick={() => skip(1)}><Icon name="next" size={34} /></button>
+          <button aria-label="Sonraki parça" onClick={() => skip(1)}>
+            <Icon name="next" size={34} />
+          </button>
         </div>
         <div className={s.volume}>
           <Icon name="speakerSlash" size={14} />
@@ -54,7 +65,9 @@ export default function Music() {
               <span className={s.mini} style={{ background: t.cover }} />
               <span className={s.rowText}>
                 <b>{t.title}</b>
-                <small>{t.artist} · {fmtDuration(trackDuration(t) * 1000)}</small>
+                <small>
+                  {t.artist} · {fmtDuration(trackDuration(t) * 1000)}
+                </small>
               </span>
               {i === music.track && music.playing && <Icon name="speaker" size={16} />}
             </button>

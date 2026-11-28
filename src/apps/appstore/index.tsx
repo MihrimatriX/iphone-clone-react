@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AppFrame } from "../../ui/AppFrame";
 import { AppIcon } from "../../ui/AppIcon";
 import { Icon } from "../../ui/icons";
-import { projectById, projects, type Project } from "../projects/data";
+import { type Project, projectById, projects } from "../projects/data";
 import s from "./AppStore.module.css";
 import { GetButton } from "./GetButton";
 import { Product } from "./Product";
@@ -29,7 +29,7 @@ export default function AppStore() {
   const [openId, setOpenId] = useState<string | null>(null);
   const open = projectById(openId);
   if (open) return <Product project={open} onBack={() => setOpenId(null)} />;
-  const featured = projectById(FEATURED) ?? projects[0]!;
+  const featured = projectById(FEATURED) ?? projects[0];
 
   return (
     <AppFrame title="Bugün">

@@ -78,20 +78,43 @@ function drawDesktop(ctx: CanvasRenderingContext2D, w: number, h: number) {
   ctx.fillRect(0, 0, w, 30);
   ctx.font = `600 16px ${SANS}`;
   ctx.fillStyle = "#e8e8ee";
-  ["Code", "File", "Edit", "Selection", "View", "Terminal"].forEach((m, i) => ctx.fillText(m, 40 + i * 92, 21));
+  ["Code", "File", "Edit", "Selection", "View", "Terminal"].forEach((m, i) => {
+    ctx.fillText(m, 40 + i * 92, 21);
+  });
   ctx.fillText("Paz 4 Eki  00:47", w - 160, 21);
   roundRect(ctx, w / 2 - 300, h - 84, 600, 70, 20, "rgba(255,255,255,0.14)");
-  ["#2f7cf6", "#f2f2f2", "#34c759", "#ff9f0a", "#5e5ce6", "#ff375f", "#30b0c7", "#8e8e93"].forEach((c, i) => roundRect(ctx, w / 2 - 280 + i * 70, h - 74, 52, 52, 12, c));
+  ["#2f7cf6", "#f2f2f2", "#34c759", "#ff9f0a", "#5e5ce6", "#ff375f", "#30b0c7", "#8e8e93"].forEach((c, i) => {
+    roundRect(ctx, w / 2 - 280 + i * 70, h - 74, 52, 52, 12, c);
+  });
 }
 
-const FILES = ["▾ src", "  ▸ apps", "  ▸ os", "  ▾ scene", "      Desk.tsx", "      Lamp.tsx", "      Phone.tsx", "      Scene.tsx", "      Steam.tsx", "  ▸ ui", "  main.tsx", "README.md"];
-const TERMINAL = [["#7ee787", "$ bun dev"], ["#d6deeb", "iPhone clone: http://localhost:3000/"], ["#6b7489", "[0.21ms] bundle index.html 4.4 MB"]] as const;
+const FILES = [
+  "▾ src",
+  "  ▸ apps",
+  "  ▸ os",
+  "  ▾ scene",
+  "      Desk.tsx",
+  "      Lamp.tsx",
+  "      Phone.tsx",
+  "      Scene.tsx",
+  "      Steam.tsx",
+  "  ▸ ui",
+  "  main.tsx",
+  "README.md",
+];
+const TERMINAL = [
+  ["#7ee787", "$ bun dev"],
+  ["#d6deeb", "iPhone clone: http://localhost:3000/"],
+  ["#6b7489", "[0.21ms] bundle index.html 4.4 MB"],
+] as const;
 
 /** Editor window frame: title bar with traffic lights and the file tree. Returns the code pane. */
 function drawWindow(ctx: CanvasRenderingContext2D, win: Box): Box {
   roundRect(ctx, win.x, win.y, win.w, win.h, 14, "#1d1e25");
   roundRect(ctx, win.x, win.y, win.w, 40, 14, "#2a2b33");
-  ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => roundRect(ctx, win.x + 20 + i * 24, win.y + 13, 14, 14, 7, c));
+  ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => {
+    roundRect(ctx, win.x + 20 + i * 24, win.y + 13, 14, 14, 7, c);
+  });
   ctx.font = `15px ${SANS}`;
   ctx.fillStyle = "#a9adb8";
   ctx.fillText("Scene.tsx — iphone-clone-react", win.x + win.w / 2 - 110, win.y + 26);

@@ -18,7 +18,9 @@
   background: color-mix(in srgb, var(--bg-elev) 82%, transparent);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);
-  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.25), inset 0 0 0 1px var(--glass-edge-soft);
+  box-shadow:
+    0 -8px 40px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 1px var(--glass-edge-soft);
   color: var(--label);
   touch-action: none;
 }

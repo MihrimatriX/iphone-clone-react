@@ -16,15 +16,29 @@ const TABS: Tab[] = [
   { id: "keypad", label: "Tuş Takımı", icon: "keypad" },
 ];
 const KEYS: [string, string][] = [
-  ["1", ""], ["2", "ABC"], ["3", "DEF"], ["4", "GHI"], ["5", "JKL"], ["6", "MNO"],
-  ["7", "PQRS"], ["8", "TUV"], ["9", "WXYZ"], ["*", ""], ["0", "+"], ["#", ""],
+  ["1", ""],
+  ["2", "ABC"],
+  ["3", "DEF"],
+  ["4", "GHI"],
+  ["5", "JKL"],
+  ["6", "MNO"],
+  ["7", "PQRS"],
+  ["8", "TUV"],
+  ["9", "WXYZ"],
+  ["*", ""],
+  ["0", "+"],
+  ["#", ""],
 ];
 
 function CallScreen() {
   const call = useOS(st => st.call);
   const now = useNow(1000);
   const [toggles, setToggles] = useState<Record<string, boolean>>({});
-  const options: [string, IconName][] = [["Sessiz", "speakerSlash"], ["Tuşlar", "keypad"], ["Hoparlör", "speaker"]];
+  const options: [string, IconName][] = [
+    ["Sessiz", "speakerSlash"],
+    ["Tuşlar", "keypad"],
+    ["Hoparlör", "speaker"],
+  ];
   if (!call) return null;
   return (
     <div className={s.call}>
@@ -32,7 +46,12 @@ function CallScreen() {
       <span className={s.callTime}>{now - call.at < 2000 ? "aranıyor…" : fmtDuration(now - call.at)}</span>
       <div className={s.options}>
         {options.map(([label, icon]) => (
-          <button key={label} className={cx(s.option, toggles[label] && s.optionOn)} aria-pressed={!!toggles[label]} onClick={() => setToggles(t => ({ ...t, [label]: !t[label] }))}>
+          <button
+            key={label}
+            className={cx(s.option, toggles[label] && s.optionOn)}
+            aria-pressed={!!toggles[label]}
+            onClick={() => setToggles(t => ({ ...t, [label]: !t[label] }))}
+          >
             <Icon name={icon} size={28} />
             <small>{label}</small>
           </button>
@@ -57,7 +76,9 @@ function Keypad() {
   };
   return (
     <div className={s.keypadWrap}>
-      <div className={s.number} aria-live="polite">{number}</div>
+      <div className={s.number} aria-live="polite">
+        {number}
+      </div>
       <div className={s.match}>{match?.name}</div>
       <div className={s.keypad}>
         {KEYS.map(([digit, letters]) => (
@@ -88,7 +109,12 @@ export default function Phone() {
   const contacts = useOS(st => st.contacts);
   const sorted = [...contacts].sort((a, b) => a.name.localeCompare(b.name, "tr"));
   const inCall = useOS(st => st.call !== null);
-  if (inCall) return <AppFrame dark background="linear-gradient(#2b3a4a, #0e141b)"><CallScreen /></AppFrame>;
+  if (inCall)
+    return (
+      <AppFrame dark background="linear-gradient(#2b3a4a, #0e141b)">
+        <CallScreen />
+      </AppFrame>
+    );
   const title = tab === "keypad" ? undefined : TABS.find(t => t.id === tab)?.label;
 
   return (
@@ -97,7 +123,13 @@ export default function Phone() {
       {tab === "recents" && (
         <Section>
           {calls.map(c => (
-            <Row key={`${c.name}-${c.at}`} label={c.name} sub={c.out ? "Giden arama" : "Gelen arama"} detail={fmtAgo(c.at)} onClick={() => startCall(c.name)} />
+            <Row
+              key={`${c.name}-${c.at}`}
+              label={c.name}
+              sub={c.out ? "Giden arama" : "Gelen arama"}
+              detail={fmtAgo(c.at)}
+              onClick={() => startCall(c.name)}
+            />
           ))}
         </Section>
       )}
@@ -106,7 +138,17 @@ export default function Phone() {
           {sorted
             .filter(c => tab === "contacts" || c.fav)
             .map(c => (
-              <Row key={c.id} label={<span className={s.person}><Avatar name={c.name} size={32} />{c.name}</span>} detail={c.phone} onClick={() => startCall(c.name)} />
+              <Row
+                key={c.id}
+                label={
+                  <span className={s.person}>
+                    <Avatar name={c.name} size={32} />
+                    {c.name}
+                  </span>
+                }
+                detail={c.phone}
+                onClick={() => startCall(c.name)}
+              />
             ))}
         </Section>
       )}

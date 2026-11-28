@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useTransform } from "motion/react";
-import { Component, Suspense, type ReactNode } from "react";
+import { Component, type ReactNode, Suspense } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { appById } from "../apps/registry";
 import { token } from "../ui/motion";

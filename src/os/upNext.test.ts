@@ -15,7 +15,10 @@ test("labels tomorrow and keeps today's all-day events", () => {
 });
 
 test("an enabled alarm wins when it is sooner; disabled alarms are ignored", () => {
-  const alarms = [{ id: "a", time: "07:00", on: true }, { id: "b", time: "13:00", on: false }];
+  const alarms = [
+    { id: "a", time: "07:00", on: true },
+    { id: "b", time: "13:00", on: false },
+  ];
   expect(upNext([ev("x", "2026-10-06", "10:00")], alarms, now)).toEqual({ kind: "alarm", title: "Alarm", when: "Yarın 07:00" });
   expect(upNext([], [], now)).toBeNull();
 });

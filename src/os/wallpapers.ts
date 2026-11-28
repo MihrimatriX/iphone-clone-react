@@ -1,5 +1,7 @@
+import { itemAt, type NonEmpty } from "../lib/util";
+
 /** Procedural wallpapers; `tone` drives adaptive glass contrast on home and lock screens. */
-export const wallpapers: { name: string; css: string; tone: "light" | "dark" }[] = [
+export const wallpapers: NonEmpty<{ name: string; css: string; tone: "light" | "dark" }> = [
   {
     name: "Aurora",
     tone: "dark",
@@ -41,4 +43,4 @@ export const wallpapers: { name: string; css: string; tone: "light" | "dark" }[]
   },
 ];
 
-export const wallpaperOf = (index: number) => wallpapers[index] ?? wallpapers[0]!;
+export const wallpaperOf = (index: number) => itemAt(wallpapers, index);

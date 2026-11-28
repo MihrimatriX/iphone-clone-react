@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { haptic } from "../../lib/haptics";
-import { useOS, type Contact } from "../../os/store";
+import { type Contact, useOS } from "../../os/store";
 import { AppFrame } from "../../ui/AppFrame";
 import { Avatar } from "../../ui/Avatar";
 import { Glass } from "../../ui/Glass";
@@ -57,14 +57,20 @@ export function Detail({ contact, onBack }: { contact: Contact; onBack: () => vo
         <Action icon={contact.fav ? "starFill" : "star"} label={contact.fav ? "favori" : "favori ekle"} onPress={toggleFav} />
       </div>
       <Section>
-        <Row label={<span className={s.phone}>{contact.phone || "Numara yok"}</span>} sub="cep" onClick={contact.phone ? () => callAndShow(contact.name) : undefined} />
+        <Row
+          label={<span className={s.phone}>{contact.phone || "Numara yok"}</span>}
+          sub="cep"
+          onClick={contact.phone ? () => callAndShow(contact.name) : undefined}
+        />
       </Section>
       <Section>
         <Row label="Kişiyi Sil" destructive onClick={() => setConfirming(true)} />
       </Section>
       <ContactForm open={editing} title="Kişiyi Düzenle" initial={contact} onClose={() => setEditing(false)} onSave={update} />
       <Sheet open={confirming} onClose={() => setConfirming(false)} title={`${contact.name} silinsin mi?`}>
-        <button className={s.danger} onClick={remove}>Kişiyi Sil</button>
+        <button className={s.danger} onClick={remove}>
+          Kişiyi Sil
+        </button>
       </Sheet>
     </AppFrame>
   );

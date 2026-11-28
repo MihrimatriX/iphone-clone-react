@@ -4,7 +4,7 @@ import { AppFrame } from "../../ui/AppFrame";
 import { AppIcon } from "../../ui/AppIcon";
 import { Row, Section } from "../../ui/List";
 import { Chips } from "../projects/Chips";
-import { profile, type Project } from "../projects/data";
+import { type Project, profile } from "../projects/data";
 import s from "./AppStore.module.css";
 import { GetButton, uninstall } from "./GetButton";
 

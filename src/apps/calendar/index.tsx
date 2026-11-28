@@ -14,8 +14,7 @@ import { EventSheet } from "./EventSheet";
 const SWIPE_PX = 50;
 const WEEKDAYS = weekdayLabels();
 
-const longDate = (iso: string) =>
-  new Date(`${iso}T00:00`).toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
+const longDate = (iso: string) => new Date(`${iso}T00:00`).toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
 
 export default function Calendar() {
   const events = useOS(st => st.events);
@@ -50,7 +49,9 @@ export default function Calendar() {
 
   const trailing = (
     <>
-      <Glass interactive shape="pill" className={s.today} onClick={goToday}>Bugün</Glass>
+      <Glass interactive shape="pill" className={s.today} onClick={goToday}>
+        Bugün
+      </Glass>
       <Glass interactive shape="circle" className={s.add} aria-label="Etkinlik ekle" onClick={() => setAdding(true)}>
         <Icon name="plus" size={20} />
       </Glass>
@@ -60,9 +61,17 @@ export default function Calendar() {
   return (
     <AppFrame title={title} trailing={trailing}>
       <div className={s.nav}>
-        <button aria-label="Önceki ay" onClick={() => move(-1)}><Icon name="chevronLeft" size={20} /></button>
-        <div className={s.weekdays}>{WEEKDAYS.map(w => <span key={w}>{w}</span>)}</div>
-        <button aria-label="Sonraki ay" onClick={() => move(1)}><Icon name="chevronRight" size={20} /></button>
+        <button aria-label="Önceki ay" onClick={() => move(-1)}>
+          <Icon name="chevronLeft" size={20} />
+        </button>
+        <div className={s.weekdays}>
+          {WEEKDAYS.map(w => (
+            <span key={w}>{w}</span>
+          ))}
+        </div>
+        <button aria-label="Sonraki ay" onClick={() => move(1)}>
+          <Icon name="chevronRight" size={20} />
+        </button>
       </div>
       <div className={s.grid} {...bindSwipe()}>
         {days.map(d => {

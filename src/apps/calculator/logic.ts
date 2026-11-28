@@ -98,8 +98,7 @@ export function press(state: CalcState, key: Key): CalcState {
 }
 
 /** "C" clears just the entry while something is typed; otherwise "AC" clears everything. */
-export const clearLabel = (s: CalcState): "AC" | "C" =>
-  s.error || (s.typing && s.entry !== "0" && s.entry !== "-0") ? "C" : "AC";
+export const clearLabel = (s: CalcState): "AC" | "C" => (s.error || (s.typing && s.entry !== "0" && s.entry !== "-0") ? "C" : "AC");
 
 /** Operator button to highlight: the pending one, until the next digit. */
 export function activeOp(s: CalcState): Op | null {

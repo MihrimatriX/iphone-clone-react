@@ -22,8 +22,13 @@ const SHORTCUTS: Record<string, () => void> = {
   c: () => useOS.setState({ overlay: "control" }),
   n: () => useOS.setState({ overlay: "notifications" }),
   s: () => useOS.setState({ overlay: "switcher" }),
-  // Escape peels one layer: an open overlay first, then the app.
-  Escape: () => (useOS.getState().overlay ? useOS.setState({ overlay: null }) : useOS.getState().goHome()),
+  // Escape peels one layer: an open overlay first, then jiggle mode, then the app.
+  Escape: () => {
+    const { overlay, jiggle, goHome } = useOS.getState();
+    if (overlay) useOS.setState({ overlay: null });
+    else if (jiggle) useOS.setState({ jiggle: false });
+    else goHome();
+  },
 };
 
 function useShortcuts() {
@@ -73,4 +78,9 @@ function Root() {
 
 // No StrictMode: drei <Html> owns a nested React root, and StrictMode's double effect
 // unmounts it asynchronously after the remount, leaving the phone screen empty.
-(import.meta.hot.data.root ??= createRoot(document.getElementById("root")!)).render(<Root />);
+const container = document.getElementById("root");
+if (!container) throw new Error("index.html has no #root element");
+// One expression on purpose: without --hot, `import.meta.hot.data` is a fresh object on every read.
+// biome-ignore lint/suspicious/noAssignInExpressions: keeps the root across hot reloads (see above).
+const root = (import.meta.hot.data.root ??= createRoot(container));
+root.render(<Root />);

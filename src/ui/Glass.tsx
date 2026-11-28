@@ -1,7 +1,7 @@
-import { motion, useSpring, type HTMLMotionProps } from "motion/react";
-import { useMemo, useRef, type PointerEvent } from "react";
-import s from "./Glass.module.css";
+import { type HTMLMotionProps, motion, useSpring } from "motion/react";
+import { type PointerEvent, useMemo, useRef } from "react";
 import { cx } from "../lib/util";
+import s from "./Glass.module.css";
 import { token } from "./motion";
 
 type GlassProps = HTMLMotionProps<"button"> & {
@@ -107,13 +107,7 @@ export function GlassDefs() {
     <svg className={s.defs} aria-hidden="true">
       <filter id="lg" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
         <feImage href={map} x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" />
-        <feDisplacementMap
-          in="SourceGraphic"
-          in2="map"
-          scale={token("--glass-refract")}
-          xChannelSelector="R"
-          yChannelSelector="G"
-        />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale={token("--glass-refract")} xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </svg>
   );

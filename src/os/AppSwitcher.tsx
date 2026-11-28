@@ -1,6 +1,6 @@
 import { useDrag } from "@use-gesture/react";
+import { AnimatePresence, animate, type MotionValue, motion, useMotionValue } from "motion/react";
 import { useRef } from "react";
-import { animate, AnimatePresence, motion, useMotionValue, type MotionValue } from "motion/react";
 import { appById, iconProps } from "../apps/registry";
 import { haptic } from "../lib/haptics";
 import { clamp, screenScale } from "../lib/util";
@@ -49,7 +49,12 @@ function Card({ id, rowX, count }: { id: string; rowX: MotionValue<number>; coun
         <AppIcon {...iconProps(app)} size={28} />
         {app.name}
       </span>
-      <button className={s.preview} style={{ background: app.accent }} onClick={() => useOS.getState().launch(id)} aria-label={`${app.name} uygulamasını aç`}>
+      <button
+        className={s.preview}
+        style={{ background: app.accent }}
+        onClick={() => useOS.getState().launch(id)}
+        aria-label={`${app.name} uygulamasını aç`}
+      >
         <AppIcon {...iconProps(app)} size={96} />
       </button>
     </motion.div>

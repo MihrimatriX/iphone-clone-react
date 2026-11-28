@@ -1,4 +1,4 @@
-import { NoColorSpace, RepeatWrapping, type CanvasTexture } from "three";
+import { type CanvasTexture, NoColorSpace, RepeatWrapping } from "three";
 import { mulberry32, paint } from "./textures";
 
 /** Speckled stoneware glaze: warm cream with iron flecks, like a hand-thrown mug. Tiles around the lathe. */
@@ -27,7 +27,13 @@ export function cremaTexture(): CanvasTexture {
   const rand = mulberry32(5);
   return paint(size, size, ctx => {
     const g = ctx.createRadialGradient(c, c, 0, c, c, c);
-    for (const [at, color] of [[0, "#24130a"], [0.45, "#3b2010"], [0.78, "#6e4524"], [0.93, "#9c7146"], [1, "#4a2c16"]] as const) {
+    for (const [at, color] of [
+      [0, "#24130a"],
+      [0.45, "#3b2010"],
+      [0.78, "#6e4524"],
+      [0.93, "#9c7146"],
+      [1, "#4a2c16"],
+    ] as const) {
       g.addColorStop(at, color);
     }
     ctx.fillStyle = g;

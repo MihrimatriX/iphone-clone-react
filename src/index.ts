@@ -1,5 +1,5 @@
-import { serve } from "bun";
 import { resolve, sep } from "node:path";
+import { serve } from "bun";
 import index from "./index.html";
 
 // Safari app asks here whether a URL may be shown in an iframe; the browser cannot tell us.
@@ -22,10 +22,12 @@ const PUBLIC = resolve(import.meta.dir, "../public");
 
 /** CC0 models and textures for the 3D room, from public/assets; never outside that folder. */
 async function asset(req: Request): Promise<Response> {
-  const path = resolve(PUBLIC, "." + decodeURIComponent(new URL(req.url).pathname));
+  const path = resolve(PUBLIC, `.${decodeURIComponent(new URL(req.url).pathname)}`);
   if (!path.startsWith(PUBLIC + sep)) return new Response(null, { status: 403 });
   const file = Bun.file(path);
-  return (await file.exists()) ? new Response(file, { headers: { "cache-control": "public, max-age=86400" } }) : new Response(null, { status: 404 });
+  return (await file.exists())
+    ? new Response(file, { headers: { "cache-control": "public, max-age=86400" } })
+    : new Response(null, { status: 404 });
 }
 
 const server = serve({

@@ -80,7 +80,9 @@
   height: 78px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 0 0 4px #000, 0 0 0 7px #fff;
+  box-shadow:
+    0 0 0 4px #000,
+    0 0 0 7px #fff;
   transition: transform 0.12s;
 }
 .shutter:active {

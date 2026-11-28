@@ -2,7 +2,7 @@ import { useId } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { fmtTime, useNow } from "../lib/util";
 import { Icon } from "../ui/icons";
-import { batteryColor, useBattery, type BatteryState } from "./battery";
+import { type BatteryState, batteryColor, useBattery } from "./battery";
 import s from "./StatusBar.module.css";
 import { useOS } from "./store";
 
@@ -49,7 +49,7 @@ export function StatusBar({ tone }: { tone: "light" | "dark" }) {
         {fmtTime(now)}
         {focus && <Icon name="moon" size={13} />}
       </span>
-      <span className={s.right} aria-label={`Pil %${percent}${battery.charging ? ", şarj oluyor" : ""}`}>
+      <span className={s.right} role="img" aria-label={`Pil %${percent}${battery.charging ? ", şarj oluyor" : ""}`}>
         {silent && <Icon name="bellSlash" size={13} />}
         {airplane ? <Icon name="airplane" size={15} /> : <Signal />}
         {wifi && !airplane && <Icon name="wifi" size={16} />}

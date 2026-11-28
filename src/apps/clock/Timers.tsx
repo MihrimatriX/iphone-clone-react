@@ -47,6 +47,7 @@ export function Stopwatch() {
       </div>
       <Section>
         {lapTimes.map((t, i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: the lap number, counted from the oldest lap, stays with its lap.
           <Row key={sw.laps.length - i} label={`Tur ${sw.laps.length - i}`} detail={fmtDuration(t, true)} />
         ))}
       </Section>
@@ -70,7 +71,11 @@ export function TimerView() {
           {(["h", "m", "s"] as const).map(unit => (
             <label key={unit}>
               <select value={pick[unit]} onChange={e => setPick({ ...pick, [unit]: Number(e.target.value) })}>
-                {range(unit === "h" ? 24 : 60).map(n => <option key={n} value={n}>{n}</option>)}
+                {range(unit === "h" ? 24 : 60).map(n => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
               </select>
               {{ h: "sa", m: "dk", s: "sn" }[unit]}
             </label>
@@ -93,7 +98,11 @@ export function TimerView() {
       </div>
       <div className={s.buttons}>
         <RoundButton label="İptal" color="gray" onClick={cancelTimer} />
-        {timer.endsAt ? <RoundButton label="Duraklat" color="orange" onClick={pauseTimer} /> : <RoundButton label="Devam" color="green" onClick={resumeTimer} />}
+        {timer.endsAt ? (
+          <RoundButton label="Duraklat" color="orange" onClick={pauseTimer} />
+        ) : (
+          <RoundButton label="Devam" color="green" onClick={resumeTimer} />
+        )}
       </div>
     </>
   );

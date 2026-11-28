@@ -31,7 +31,10 @@
   border-radius: var(--r-pill);
   font-size: 34px;
   font-weight: 400;
-  transition: background 0.25s, color 0.25s, filter 0.1s;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    filter 0.1s;
 }
 .key:active {
   filter: brightness(1.45);

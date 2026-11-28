@@ -25,7 +25,9 @@ export function Resume() {
           {profile.experience.map(job => (
             <li key={job.company}>
               <b>{job.role}</b>
-              <span>{job.company} · {job.period}</span>
+              <span>
+                {job.company} · {job.period}
+              </span>
               <p>{job.summary}</p>
             </li>
           ))}
@@ -38,7 +40,14 @@ export function Resume() {
             label={
               <span className={r.skill}>
                 {skill.name}
-                <span className={r.meter} role="meter" aria-label={skill.name} aria-valuenow={skill.value} aria-valuemin={0} aria-valuemax={100}>
+                <span
+                  className={r.meter}
+                  role="meter"
+                  aria-label={skill.name}
+                  aria-valuenow={skill.value}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
                   <i style={{ width: `${skill.value}%` }} />
                 </span>
               </span>

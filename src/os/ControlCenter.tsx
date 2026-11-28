@@ -7,9 +7,9 @@ import { Glass } from "../ui/Glass";
 import { spring } from "../ui/motion";
 import { Slider } from "../ui/Slider";
 import s from "./ControlCenter.module.css";
-import { CircleButton, FocusTile, Glyph, MusicModule, PageRail, type GlyphName } from "./ControlTiles";
+import { CircleButton, FocusTile, Glyph, type GlyphName, MusicModule, PageRail } from "./ControlTiles";
 import { SWIPE } from "./gestures";
-import { useOS, type OS } from "./store";
+import { type OS, useOS } from "./store";
 
 type ToggleKey = "airplane" | "cellular" | "wifi" | "bluetooth" | "focus" | "flashlight" | "dark" | "lowPower" | "rotationLock";
 
@@ -32,7 +32,6 @@ const LAUNCHERS: { app: string; glyph: GlyphName; label: string }[] = [
   { app: "camera", glyph: "camera", label: "Kamera" },
 ];
 
-
 const close = () => useOS.setState({ overlay: null });
 /** `launch` also clears the overlay, so Control Center closes as the app opens. */
 const launch = (id: string) => useOS.getState().launch(id);
@@ -41,9 +40,17 @@ const toggle = (key: ToggleKey) => useOS.setState(st => ({ [key]: !st[key] }));
 export function ControlCenter() {
   const os = useOS(
     useShallow((st: OS) => ({
-      airplane: st.airplane, cellular: st.cellular, wifi: st.wifi, bluetooth: st.bluetooth, focus: st.focus,
-      flashlight: st.flashlight, dark: st.dark, lowPower: st.lowPower, rotationLock: st.rotationLock,
-      brightness: st.brightness, volume: st.volume,
+      airplane: st.airplane,
+      cellular: st.cellular,
+      wifi: st.wifi,
+      bluetooth: st.bluetooth,
+      focus: st.focus,
+      flashlight: st.flashlight,
+      dark: st.dark,
+      lowPower: st.lowPower,
+      rotationLock: st.rotationLock,
+      brightness: st.brightness,
+      volume: st.volume,
     })),
   );
   const gestureRef = useRef<HTMLDivElement>(null);
@@ -57,7 +64,15 @@ export function ControlCenter() {
   );
 
   return (
-    <motion.div className={s.scrim} data-tone="dark" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={e => e.target === e.currentTarget && close()} ref={gestureRef}>
+    <motion.div
+      className={s.scrim}
+      data-tone="dark"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={e => e.target === e.currentTarget && close()}
+      ref={gestureRef}
+    >
       <motion.div
         className={s.grid}
         style={{ transformOrigin: "100% 0%" }}
@@ -80,8 +95,22 @@ export function ControlCenter() {
         <CircleButton label="Ekran Yansıtma" onPress={() => useOS.getState().showToast("tabs", "Yakında aygıt bulunamadı")}>
           <Glyph name="mirroring" />
         </CircleButton>
-        <Slider vertical className={s.slider} icon="sun" label="Parlaklık" value={os.brightness} onChange={brightness => useOS.setState({ brightness })} />
-        <Slider vertical className={s.slider} icon="speaker" label="Ses" value={os.volume} onChange={volume => useOS.setState({ volume })} />
+        <Slider
+          vertical
+          className={s.slider}
+          icon="sun"
+          label="Parlaklık"
+          value={os.brightness}
+          onChange={brightness => useOS.setState({ brightness })}
+        />
+        <Slider
+          vertical
+          className={s.slider}
+          icon="speaker"
+          label="Ses"
+          value={os.volume}
+          onChange={volume => useOS.setState({ volume })}
+        />
         <FocusTile on={os.focus} onPress={() => toggle("focus")} />
         <CircleButton label="El Feneri" on={os.flashlight} onFg="#1c1c1e" onPress={() => toggle("flashlight")}>
           <Glyph name="flashlight" />

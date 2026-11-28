@@ -1,7 +1,7 @@
 import { useDrag, usePinch } from "@use-gesture/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { haptic } from "../../lib/haptics";
-import { deletePhoto, listPhotos, seedOnce, type Photo } from "../../lib/storage";
+import { deletePhoto, listPhotos, type Photo, seedOnce } from "../../lib/storage";
 import { clamp } from "../../lib/util";
 import { AppFrame } from "../../ui/AppFrame";
 import { Glass } from "../../ui/Glass";
@@ -49,6 +49,7 @@ function Viewer({ photo, onClose, onDelete }: { photo: Shown; onClose: () => voi
 
   return (
     <AppFrame dark background="#000" onBack={onClose} backLabel="Tümü" trailing={<span className={s.date}>{date}</span>}>
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: double tap to zoom is a pointer gesture on the photo itself. */}
       <div ref={stage} className={s.stage} onDoubleClick={toggleZoom}>
         <img
           src={photo.url}
@@ -58,8 +59,12 @@ function Viewer({ photo, onClose, onDelete }: { photo: Shown; onClose: () => voi
         />
       </div>
       <Glass shape="pill" className={s.toolbar}>
-        <button aria-label="Yakınlaştır" onClick={toggleZoom}><Icon name="search" size={20} /></button>
-        <button aria-label="Fotoğrafı sil" onClick={onDelete}><Icon name="trash" size={20} /></button>
+        <button aria-label="Yakınlaştır" onClick={toggleZoom}>
+          <Icon name="search" size={20} />
+        </button>
+        <button aria-label="Fotoğrafı sil" onClick={onDelete}>
+          <Icon name="trash" size={20} />
+        </button>
       </Glass>
     </AppFrame>
   );
@@ -85,7 +90,12 @@ export default function Photos() {
       {photos?.length === 0 && <p className={s.empty}>Fotoğraf yok. Kamera ile bir tane çekin.</p>}
       <div className={s.grid}>
         {photos?.map(p => (
-          <button key={p.id} className={s.thumb} onClick={() => setOpenId(p.id)} aria-label={`Fotoğraf, ${new Date(p.at).toLocaleDateString("tr-TR")}`}>
+          <button
+            key={p.id}
+            className={s.thumb}
+            onClick={() => setOpenId(p.id)}
+            aria-label={`Fotoğraf, ${new Date(p.at).toLocaleDateString("tr-TR")}`}
+          >
             <img src={p.url} alt="" loading="lazy" draggable={false} />
           </button>
         ))}

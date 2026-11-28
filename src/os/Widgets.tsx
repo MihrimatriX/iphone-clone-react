@@ -1,6 +1,6 @@
-import { useEffect, type MouseEvent } from "react";
-import { condition, refreshWeatherIfStale } from "../apps/weather/api";
+import { type MouseEvent, useEffect } from "react";
 import { byTime } from "../apps/calendar/dates";
+import { condition, refreshWeatherIfStale } from "../apps/weather/api";
 import { isoDate, originOf, useNow } from "../lib/util";
 import { Icon } from "../ui/icons";
 import { useOS } from "./store";
@@ -24,7 +24,11 @@ function WeatherWidget() {
       <span className={s.bottom}>
         <Icon name={sky.icon} size={20} />
         <span>{sky.label}</span>
-        {today && <span className={s.dim}>Y:{today.hi}° D:{today.lo}°</span>}
+        {today && (
+          <span className={s.dim}>
+            Y:{today.hi}° D:{today.lo}°
+          </span>
+        )}
       </span>
     </button>
   );
@@ -34,7 +38,10 @@ function CalendarWidget() {
   const now = useNow(60_000);
   const events = useOS(st => st.events);
   const date = new Date(now);
-  const today = events.filter(e => e.date === isoDate(date)).sort(byTime).slice(0, 2);
+  const today = events
+    .filter(e => e.date === isoDate(date))
+    .sort(byTime)
+    .slice(0, 2);
   return (
     <button className={`${s.widget} ${s.calendar}`} onClick={open("calendar")} aria-label="Takvim">
       <span className={s.weekday}>{date.toLocaleDateString("tr-TR", { weekday: "long" })}</span>
@@ -52,19 +59,40 @@ function CalendarWidget() {
   );
 }
 
+const HOURS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
 function ClockWidget() {
   const now = new Date(useNow(1000));
   const minute = now.getMinutes() + now.getSeconds() / 60;
   const hand = (deg: number, length: number, width: number, color = "currentColor") => (
-    <line x1="50" y1="50" x2="50" y2={50 - length} stroke={color} strokeWidth={width} strokeLinecap="round" transform={`rotate(${deg} 50 50)`} />
+    <line
+      x1="50"
+      y1="50"
+      x2="50"
+      y2={50 - length}
+      stroke={color}
+      strokeWidth={width}
+      strokeLinecap="round"
+      transform={`rotate(${deg} 50 50)`}
+    />
   );
   return (
     <button className={`${s.widget} ${s.clock}`} onClick={open("clock")} aria-label="Saat">
       <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
-        <text x="50" y="34" textAnchor="middle" fontSize="8" fontWeight="600" fill="currentColor" opacity="0.55">İST</text>
-        {Array.from({ length: 12 }, (_, i) => (
-          <text key={i} x={50 + 38 * Math.sin((i + 1) * (Math.PI / 6))} y={53.5 - 38 * Math.cos((i + 1) * (Math.PI / 6))} textAnchor="middle" fontSize="10" fontWeight="500" fill="currentColor">
-            {i + 1}
+        <text x="50" y="34" textAnchor="middle" fontSize="8" fontWeight="600" fill="currentColor" opacity="0.55">
+          İST
+        </text>
+        {HOURS.map(hour => (
+          <text
+            key={hour}
+            x={50 + 38 * Math.sin(hour * (Math.PI / 6))}
+            y={53.5 - 38 * Math.cos(hour * (Math.PI / 6))}
+            textAnchor="middle"
+            fontSize="10"
+            fontWeight="500"
+            fill="currentColor"
+          >
+            {hour}
           </text>
         ))}
         {hand((now.getHours() % 12) * 30 + minute / 2, 22, 4)}
@@ -88,7 +116,9 @@ export function Widget({ kind }: { kind: WidgetKind }) {
   return (
     <div className={s.cell}>
       <Body />
-      <span className={s.caption} aria-hidden="true">{caption}</span>
+      <span className={s.caption} aria-hidden="true">
+        {caption}
+      </span>
     </div>
   );
 }

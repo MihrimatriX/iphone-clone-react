@@ -35,7 +35,11 @@ export function WorldClock() {
           key={city.zone}
           label={city.name}
           sub={zoneInfo(city.zone, now)}
-          detail={<span className={s.cityTime}>{now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: city.zone })}</span>}
+          detail={
+            <span className={s.cityTime}>
+              {now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: city.zone })}
+            </span>
+          }
         />
       ))}
     </Section>
@@ -49,19 +53,25 @@ export function Alarms() {
   const update = (id: string, on: boolean) => useOS.setState(st => ({ alarms: st.alarms.map(a => (a.id === id ? { ...a, on } : a)) }));
   const remove = (id: string) => useOS.setState(st => ({ alarms: st.alarms.filter(a => a.id !== id) }));
   const add = () => {
-    useOS.setState(st => ({ alarms: [...st.alarms, { id: crypto.randomUUID(), time, on: true }].sort((a, b) => a.time.localeCompare(b.time)) }));
+    useOS.setState(st => ({
+      alarms: [...st.alarms, { id: crypto.randomUUID(), time, on: true }].sort((a, b) => a.time.localeCompare(b.time)),
+    }));
     setAdding(false);
   };
 
   return (
     <>
       <div className={s.toolbar}>
-        <button className={s.plus} aria-label="Alarm ekle" onClick={() => setAdding(true)}><Icon name="plus" size={22} /></button>
+        <button className={s.plus} aria-label="Alarm ekle" onClick={() => setAdding(true)}>
+          <Icon name="plus" size={22} />
+        </button>
       </div>
       <Section footer="Alarmlar yalnızca bu sayfa açıkken çalar.">
         {alarms.map(a => (
           <Row key={a.id} label={<span className={s.alarmTime}>{a.time}</span>} sub="Alarm">
-            <button className={s.delete} aria-label={`${a.time} alarmını sil`} onClick={() => remove(a.id)}><Icon name="trash" size={18} /></button>
+            <button className={s.delete} aria-label={`${a.time} alarmını sil`} onClick={() => remove(a.id)}>
+              <Icon name="trash" size={18} />
+            </button>
             <Toggle on={a.on} label={`${a.time} alarmı`} onChange={on => update(a.id, on)} />
           </Row>
         ))}
@@ -69,7 +79,9 @@ export function Alarms() {
       </Section>
       <Sheet open={adding} onClose={() => setAdding(false)} title="Alarm Ekle">
         <input className={s.timeInput} type="time" value={time} onChange={e => setTime(e.target.value)} aria-label="Alarm saati" />
-        <button className={s.save} onClick={add}>Kaydet</button>
+        <button className={s.save} onClick={add}>
+          Kaydet
+        </button>
       </Sheet>
     </>
   );

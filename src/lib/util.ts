@@ -22,11 +22,9 @@ export function isoDate(d: Date): string {
 
 export const addDays = (d: Date, days: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + days);
 
-export const fmtTime = (t: number | Date) =>
-  new Date(t).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+export const fmtTime = (t: number | Date) => new Date(t).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
 
-export const fmtDate = (t: number | Date) =>
-  new Date(t).toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
+export const fmtDate = (t: number | Date) => new Date(t).toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
 
 /** 75_000 -> "1:15", with hundredths when asked (stopwatch). */
 export function fmtDuration(ms: number, hundredths = false): string {
@@ -62,3 +60,9 @@ export function originOf(el: Element): { x: number; y: number } {
   const k = screen.width / 390;
   return { x: (rect.left + rect.width / 2 - screen.left) / k, y: (rect.top + rect.height / 2 - screen.top) / k };
 }
+
+/** An array type that is known to hold at least one item, so `list[0]` is never undefined. */
+export type NonEmpty<T> = readonly [T, ...T[]];
+
+/** `list[index]`, falling back to the first item for an out-of-range index (e.g. a stale persisted index). */
+export const itemAt = <T>(list: NonEmpty<T>, index: number): T => list[index] ?? list[0];

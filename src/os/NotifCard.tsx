@@ -1,6 +1,6 @@
 import { useDrag } from "@use-gesture/react";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
-import { useRef, type ReactNode } from "react";
+import { type ReactNode, useRef } from "react";
 import { appById } from "../apps/registry";
 import { haptic } from "../lib/haptics";
 import { fmtAgo, screenScale } from "../lib/util";
@@ -9,7 +9,7 @@ import { Icon } from "../ui/icons";
 import { spring } from "../ui/motion";
 import { SWIPE } from "./gestures";
 import s from "./NotifCard.module.css";
-import { useOS, type Notif } from "./store";
+import { type Notif, useOS } from "./store";
 
 const DISMISS_PX = 110;
 const THROW_PX = -440;
@@ -24,7 +24,9 @@ export function NotifCard({ notif, now, onOpen, more = 0 }: CardProps) {
   return (
     // No jelly stretch: a full-width card stretching while it is swiped reads as a glitch.
     <Glass interactive className={s.notif} onClick={onOpen} whileTap={{ scale: 0.97 }} onPointerMoveCapture={undefined}>
-      <span className={s.icon} style={{ background: app?.accent }}>{app && <Icon name={app.icon} size={20} />}</span>
+      <span className={s.icon} style={{ background: app?.accent }}>
+        {app && <Icon name={app.icon} size={20} />}
+      </span>
       <span className={s.text}>
         <span className={s.head}>
           <b>{notif.title}</b>

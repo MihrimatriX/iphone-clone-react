@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { Sheet } from "../../ui/Sheet";
 import s from "./Contacts.module.css";
 
@@ -12,9 +12,9 @@ const EMPTY: Draft = { name: "", phone: "" };
 export function ContactForm({ open, title, initial = EMPTY, onClose, onSave }: ContactFormProps) {
   const [draft, setDraft] = useState<Draft>(initial);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `initial` is a fresh object each render; reset only when the sheet opens.
   useEffect(() => {
     if (open) setDraft(initial);
-    // `initial` is a fresh object each render; reset only when the sheet opens.
   }, [open]);
 
   const valid = draft.name.trim() !== "" && PHONE_CHARS.test(draft.phone);
@@ -46,7 +46,9 @@ export function ContactForm({ open, title, initial = EMPTY, onClose, onSave }: C
           aria-label="Telefon"
           aria-invalid={!PHONE_CHARS.test(draft.phone)}
         />
-        <button type="submit" className={s.save} disabled={!valid}>Kaydet</button>
+        <button type="submit" className={s.save} disabled={!valid}>
+          Kaydet
+        </button>
       </form>
     </Sheet>
   );

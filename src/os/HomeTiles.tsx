@@ -1,12 +1,12 @@
 import { motion } from "motion/react";
-import { useRef, type MouseEvent, type PointerEvent } from "react";
+import { type MouseEvent, type PointerEvent, useRef } from "react";
 import { projectById } from "../apps/projects/data";
 import { openProject } from "../apps/projects/open";
 import { appById, iconProps } from "../apps/registry";
 import { haptic } from "../lib/haptics";
 import { cx, originOf } from "../lib/util";
-import { Glass } from "../ui/Glass";
 import { AppIcon } from "../ui/AppIcon";
+import { Glass } from "../ui/Glass";
 import { spring } from "../ui/motion";
 import s from "./HomeTiles.module.css";
 import { useOS } from "./store";

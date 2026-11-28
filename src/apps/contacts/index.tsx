@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { haptic } from "../../lib/haptics";
-import { useOS, type Contact } from "../../os/store";
+import { type Contact, useOS } from "../../os/store";
 import { AppFrame } from "../../ui/AppFrame";
 import { Avatar } from "../../ui/Avatar";
 import { Glass } from "../../ui/Glass";

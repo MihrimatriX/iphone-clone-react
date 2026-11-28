@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { type KeyboardEvent, type PointerEvent, useRef, useState } from "react";
 import { haptic } from "../lib/haptics";
 import { clamp, cx } from "../lib/util";
 import { Icon, type IconName } from "./icons";

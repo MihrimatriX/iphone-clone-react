@@ -22,11 +22,10 @@ function useLocatedWeather(): Status {
       void fallback();
       return;
     }
-    navigator.geolocation.getCurrentPosition(
-      pos => fetchFor(pos.coords.latitude, pos.coords.longitude, "Konumum"),
-      fallback,
-      { timeout: GEO_TIMEOUT_MS, maximumAge: 600_000 },
-    );
+    navigator.geolocation.getCurrentPosition(pos => fetchFor(pos.coords.latitude, pos.coords.longitude, "Konumum"), fallback, {
+      timeout: GEO_TIMEOUT_MS,
+      maximumAge: 600_000,
+    });
   }, []);
   return status;
 }
@@ -42,7 +41,9 @@ export default function Weather() {
   return (
     <AppFrame dark background="#1b2a44">
       <div className={`${s.sky} ${s[sky.sky]} ${weather?.isDay === false ? s.night : ""}`} aria-hidden="true">
-        <i /><i /><i />
+        <i />
+        <i />
+        <i />
       </div>
       {status === "error" && !weather && <p className={s.message}>Hava durumu alınamadı. İnternet bağlantınızı kontrol edin.</p>}
       {status === "loading" && !weather && <p className={s.message}>Yükleniyor…</p>}
@@ -52,7 +53,11 @@ export default function Weather() {
             <h1>{weather.place}</h1>
             <span className={s.temp}>{weather.temp}°</span>
             <span>{sky.label}</span>
-            {week[0] && <span>Y: {week[0].hi}°  D: {week[0].lo}°</span>}
+            {week[0] && (
+              <span>
+                Y: {week[0].hi}° D: {week[0].lo}°
+              </span>
+            )}
           </header>
           <Glass className={s.card}>
             <h2>Saatlik tahmin</h2>
@@ -74,7 +79,9 @@ export default function Weather() {
                 <Icon name={condition(d.code).icon} size={20} />
                 <span className={s.lo}>{d.lo}°</span>
                 <span className={s.bar}>
-                  <i style={{ left: `${((d.lo - min) / (max - min || 1)) * 100}%`, right: `${((max - d.hi) / (max - min || 1)) * 100}%` }} />
+                  <i
+                    style={{ left: `${((d.lo - min) / (max - min || 1)) * 100}%`, right: `${((max - d.hi) / (max - min || 1)) * 100}%` }}
+                  />
                 </span>
                 <span>{d.hi}°</span>
               </div>

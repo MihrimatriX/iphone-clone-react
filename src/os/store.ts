@@ -106,8 +106,7 @@ export const useOS = create<OS>()(
           recents: s.recents.filter(r => r !== id),
           openApp: s.openApp === id ? null : s.openApp,
         })),
-      power: () =>
-        set(s => (s.screenOn ? { screenOn: false, locked: true, overlay: null, jiggle: false } : { screenOn: true })),
+      power: () => set(s => (s.screenOn ? { screenOn: false, locked: true, overlay: null, jiggle: false } : { screenOn: true })),
       setVolume: v => set({ volume: clamp01(v), volumeHudAt: Date.now() }),
       kick: amp => set({ shake: { amp, at: performance.now() } }),
       showToast: (icon, text) => set({ toast: { icon, text, at: Date.now() } }),

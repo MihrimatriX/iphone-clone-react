@@ -1,6 +1,6 @@
 import { OrbitControls } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useRef, type RefObject } from "react";
+import { type RefObject, useEffect, useRef } from "react";
 import type { Vector3 } from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { SCREEN_CENTER, SCREEN_NORMAL } from "./Desk";
@@ -23,7 +23,9 @@ type Shot = { position: Vector3; target: Vector3 };
 /** Home: a little above the screen normal with desk in view. Focus: square-on to the screen. */
 function shots(aspect: number): { home: Shot; focus: Shot } {
   const homeTarget = SCREEN_CENTER.clone().setY(SCREEN_CENTER.y - CAMERA.homeDrop);
-  const homeDir = SCREEN_NORMAL.clone().setY(SCREEN_NORMAL.y + CAMERA.homeLift).normalize();
+  const homeDir = SCREEN_NORMAL.clone()
+    .setY(SCREEN_NORMAL.y + CAMERA.homeLift)
+    .normalize();
   const homeDistance = fitDistance(PHONE.w + STAND_ROOM.w, PHONE.h + STAND_ROOM.h, aspect, CAMERA.homeMargin);
   const focusDistance = fitDistance(SCREEN.w, SCREEN.h, aspect, CAMERA.focusMargin);
   return {

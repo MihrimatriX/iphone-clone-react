@@ -1,6 +1,6 @@
 import { useGLTF } from "@react-three/drei";
 import { useMemo } from "react";
-import { Color, MeshPhysicalMaterial, type Material, type Mesh, type MeshStandardMaterial, type Texture } from "three";
+import { Color, type Material, type Mesh, MeshPhysicalMaterial, type MeshStandardMaterial, type Texture } from "three";
 import { DESK } from "./Desk";
 import { REFLECTION_ONLY } from "./geometry";
 import { posterTexture } from "./textures";

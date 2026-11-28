@@ -1,4 +1,4 @@
-import { useOS, type Point } from "../../os/store";
+import { type Point, useOS } from "../../os/store";
 
 /** Opens Projelerim on one project's detail page. */
 export function openProject(id: string, origin?: Point) {

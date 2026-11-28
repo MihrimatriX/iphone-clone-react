@@ -1,7 +1,7 @@
 import { useDrag } from "@use-gesture/react";
-import { useState, type ReactNode } from "react";
-import { useOS } from "../os/store";
+import { type ReactNode, useState } from "react";
 import { cx, screenScale } from "../lib/util";
+import { useOS } from "../os/store";
 import s from "./AppFrame.module.css";
 import { Glass } from "./Glass";
 import { Icon, type IconName } from "./icons";
@@ -40,12 +40,7 @@ export function AppFrame(props: AppFrameProps) {
   );
 
   return (
-    <div
-      className={s.frame}
-      data-theme={isDark ? "dark" : undefined}
-      data-tone={isDark ? "dark" : "light"}
-      style={{ background }}
-    >
+    <div className={s.frame} data-theme={isDark ? "dark" : undefined} data-tone={isDark ? "dark" : "light"} style={{ background }}>
       {(title || onBack || trailing) && (
         <header className={cx(s.nav, scrolled && s.navScrolled)}>
           {onBack ? (

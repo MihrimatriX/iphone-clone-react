@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import { haptic } from "../../lib/haptics";
 import { useOS } from "../../os/store";
 import { Sheet } from "../../ui/Sheet";
@@ -34,22 +34,31 @@ export function EventSheet({ open, date, onClose }: EventSheetProps) {
   return (
     <Sheet open={open} onClose={onClose} title="Yeni Etkinlik">
       <form className={s.form} onSubmit={save}>
-        <input className={s.field} autoFocus value={title} onChange={e => setTitle(e.target.value)} placeholder="Başlık" aria-label="Başlık" />
+        <input
+          className={s.field}
+          autoFocus
+          value={title}
+          onChange={e => setTitle(e.target.value)}
+          placeholder="Başlık"
+          aria-label="Başlık"
+        />
         <label className={s.line}>
           Tarih
           <input type="date" value={day} onChange={e => setDay(e.target.value)} required />
         </label>
-        <label className={s.line}>
+        <div className={s.line}>
           Tüm gün
           <Toggle on={allDay} label="Tüm gün" onChange={setAllDay} />
-        </label>
+        </div>
         {!allDay && (
           <label className={s.line}>
             Saat
             <input type="time" value={time} onChange={e => setTime(e.target.value)} required />
           </label>
         )}
-        <button type="submit" className={s.save} disabled={!title.trim()}>Ekle</button>
+        <button type="submit" className={s.save} disabled={!title.trim()}>
+          Ekle
+        </button>
       </form>
     </Sheet>
   );

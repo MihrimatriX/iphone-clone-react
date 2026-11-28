@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { useState, type ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { projects } from "../apps/projects/data";
 import { apps, iconProps } from "../apps/registry";
 import { AppIcon } from "../ui/AppIcon";
