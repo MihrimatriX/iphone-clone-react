@@ -98,6 +98,15 @@ const GLYPHS = {
   gamepad: {
     d: "M7 7h10a5 5 0 0 1 4.6 7l-1.1 2.6a2.5 2.5 0 0 1-4.3.5L14.5 15h-5l-1.7 2.1a2.5 2.5 0 0 1-4.3-.5L2.4 14A5 5 0 0 1 7 7zM7 10v3M5.5 11.5h3M15 11h.01M17.5 12.5h.01",
   },
+  envelope: {
+    d: "M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zM3.5 6l8.5 7 8.5-7",
+  },
+  wallet: { d: "M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 5.5M16 13.5h.01" },
+  map: { d: "M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5zM9 4v13.5M15 6.5V20" },
+  reply: { d: "M10 5l-6 6 6 6M4 11h9a7 7 0 0 1 7 7v1" },
+  minus: { d: "M5 12h14" },
+  navigate: { d: "M20 4L3 11l7.5 2.5L13 21z", fill: true },
+  card: { d: "M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M6.5 15h4" },
 } satisfies Record<string, { d: string; fill?: boolean }>;
 
 export type IconName = keyof typeof GLYPHS;

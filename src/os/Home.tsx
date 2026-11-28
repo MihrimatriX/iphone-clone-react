@@ -17,8 +17,8 @@ import { wallpaperOf } from "./wallpapers";
 type Cell = string | { widget: WidgetKind } | Folder | { project: string };
 
 /**
- * iOS grid: 4 columns × 6 rows, a widget takes 2×2. Page 1 is full: 12 non-dock apps minus the two in the
- * folder leave 11 icons, so the clock widget fills rows 5–6 and the last cell stays empty like on an iPhone.
+ * iOS grid: 4 columns × 6 rows, a widget takes 2×2. Page 1 is full: three widgets, ten icons, the Araçlar
+ * folder and Maps in the last cell beside the clock widget.
  */
 const PAGE_ONE: Cell[] = [
   { widget: "weather" },
@@ -26,7 +26,10 @@ const PAGE_ONE: Cell[] = [
   ...["calendar", "photos", "camera", "weather", "notes", "reminders", "contacts", "settings", "appstore", "projects"],
   { widget: "clock" },
   { folder: "Araçlar", apps: ["calculator", "clock"] },
+  "maps",
 ];
+/** Page 2 always starts with these; App Store installs follow them. */
+const PAGE_TWO_APPS = ["mail", "wallet"];
 const DOCK = ["phone", "safari", "messages", "music"];
 const PAGE_W = 390;
 /** iOS zooms the home screen into the tapped icon while the app grows out of it. */
@@ -39,9 +42,9 @@ function renderCell(cell: Cell, openFolder: (f: Folder) => void) {
   return <FolderTile key={cell.folder} folder={cell} onOpen={() => openFolder(cell)} />;
 }
 
-/** App Store installs get page 2, which only exists once something is installed. */
+/** Page 2: Mail and Wallet, then App Store installs. */
 // ponytail: page 2 holds 24 icons (7 projects exist); paginate when data outgrows it.
-const pagesWith = (installed: string[]): Cell[][] => (installed.length ? [PAGE_ONE, installed.map(project => ({ project }))] : [PAGE_ONE]);
+const pagesWith = (installed: string[]): Cell[][] => [PAGE_ONE, [...PAGE_TWO_APPS, ...installed.map(project => ({ project }))]];
 
 export function Home() {
   const os = useOS(
@@ -67,7 +70,7 @@ export function Home() {
     setPage(next);
     animate(x, -next * PAGE_W, spring());
   };
-  // Uninstalling the last project removes page 2 under the user's feet.
+  // Safety net if the page count ever shrinks under the user's feet.
   // biome-ignore lint/correctness/useExhaustiveDependencies: run only when the page count changes, not on every swipe.
   useEffect(() => {
     if (page >= pages.length) goToPage(pages.length - 1);

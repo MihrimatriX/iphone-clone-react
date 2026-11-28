@@ -15,7 +15,7 @@
 
 ## Türkçe
 
-Tarayıcıda çalışan bir iPhone. Three.js ile çizilmiş bir masanın üstünde iPhone 15 Pro Max duruyor; ekranında React ile yazılmış, iOS 26 "Liquid Glass" görünümlü bir arayüz ve 16 çalışan uygulama var.
+Tarayıcıda çalışan bir iPhone. Three.js ile çizilmiş bir masanın üstünde iPhone 15 Pro Max duruyor; ekranında React ile yazılmış, iOS 26 "Liquid Glass" görünümlü bir arayüz ve 19 çalışan uygulama var (Haritalar, Mail ve Cüzdan dahil).
 
 ### Çalıştır
 
@@ -26,23 +26,31 @@ bun dev
 
 Sonra `http://localhost:3000` adresini aç.
 
-Docker ile: `docker compose up -d --build`
+Docker ile: `docker compose up -d --build` (kod bölünmüş, brotli/gzip ile önceden sıkıştırılmış derlemeyi sunar)
+
+### Geliştirme
+
+- `bun run check`: typecheck, Biome (lint + format) ve testler. CI her PR'da bunu ve build'i çalıştırır.
+- `bun run format`: Biome ile biçimlendirir ve otomatik düzeltilebilen lint bulgularını düzeltir.
+- `bun run build && bun run compress && bun start`: üretim derlemesini yerelde sıkıştırılmış olarak sunar.
 
 ### Kontroller
 
 - **Fare:** sürükle = kamerayı döndür, çift tık = ekrana yakınlaş
 - **Telefonda:** alttan yukarı kaydır = ana ekran, sağ üstten aşağı = Kontrol Merkezi
-- **Klavye:** `F` düz mod (3D'siz) · `L` kilitle · `C` Kontrol Merkezi · `Esc` geri
+- **Klavye:** `F` düz mod (3D'siz) · `L` kilitle · `C` Kontrol Merkezi · `Esc` geri (yazı alanındaysa önce alandan çıkar) · Haritalar'da ok tuşları kaydırır, `+`/`−` yakınlaştırır
 
 ### Kullanılanlar
 
-React 19 · Three.js (React Three Fiber) · Zustand · Motion · Bun
+React 19 · Three.js (React Three Fiber) · Zustand · Motion · Bun · Biome
+
+Harita karoları ve yer araması: © [OpenStreetMap](https://www.openstreetmap.org/copyright) katkıcıları (ODbL).
 
 ---
 
 ## English
 
-An iPhone that runs in your browser. An iPhone 15 Pro Max sits on a desk rendered with Three.js; its screen is a React UI in the iOS 26 "Liquid Glass" style with 16 working apps.
+An iPhone that runs in your browser. An iPhone 15 Pro Max sits on a desk rendered with Three.js; its screen is a React UI in the iOS 26 "Liquid Glass" style with 19 working apps (including Maps, Mail and Wallet).
 
 ### Run
 
@@ -53,17 +61,25 @@ bun dev
 
 Then open `http://localhost:3000`.
 
-With Docker: `docker compose up -d --build`
+With Docker: `docker compose up -d --build` (serves the code-split build, precompressed with brotli/gzip)
+
+### Development
+
+- `bun run check`: typecheck, Biome (lint + format) and tests. CI runs this plus the build on every PR.
+- `bun run format`: formats with Biome and applies auto-fixable lint fixes.
+- `bun run build && bun run compress && bun start`: serves the production build locally, compressed.
 
 ### Controls
 
 - **Mouse:** drag = rotate the camera, double-click = zoom to the screen
 - **On the phone:** swipe up from the bottom = home, swipe down from the top right = Control Center
-- **Keyboard:** `F` flat mode (no 3D) · `L` lock · `C` Control Center · `Esc` back
+- **Keyboard:** `F` flat mode (no 3D) · `L` lock · `C` Control Center · `Esc` back (leaves a text field first) · in Maps, arrow keys pan and `+`/`−` zoom
 
 ### Built with
 
-React 19 · Three.js (React Three Fiber) · Zustand · Motion · Bun
+React 19 · Three.js (React Three Fiber) · Zustand · Motion · Bun · Biome
+
+Map tiles and place search: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL).
 
 ---
 

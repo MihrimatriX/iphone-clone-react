@@ -3,6 +3,7 @@ import { isoDate } from "../lib/util";
 import type { OS } from "../os/store";
 import type { IconName } from "../ui/icons";
 import { CalendarFace } from "./calendar/Face";
+import { unreadCount } from "./mail/mail";
 
 export type AppDef = {
   id: string;
@@ -100,6 +101,28 @@ export const apps: AppDef[] = [
     Component: lazy(() => import("./notes")),
   },
   { id: "music", name: "Müzik", icon: "music", accent: "linear-gradient(#ff7088, #f5223c)", Component: lazy(() => import("./music")) },
+  {
+    id: "maps",
+    name: "Haritalar",
+    icon: "map",
+    accent: "linear-gradient(135deg, #8fe39a, #3fb6ff)",
+    Component: lazy(() => import("./maps")),
+  },
+  {
+    id: "mail",
+    name: "Mail",
+    icon: "envelope",
+    accent: "linear-gradient(#63c7ff, #0a6cff)",
+    badge: os => unreadCount(os.mails),
+    Component: lazy(() => import("./mail")),
+  },
+  {
+    id: "wallet",
+    name: "Cüzdan",
+    icon: "wallet",
+    accent: "linear-gradient(#3a3a3c, #000)",
+    Component: lazy(() => import("./wallet")),
+  },
   {
     id: "settings",
     name: "Ayarlar",
