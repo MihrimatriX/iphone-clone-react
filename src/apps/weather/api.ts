@@ -1,5 +1,5 @@
-import type { IconName } from "../../ui/icons";
 import { useOS, type Weather } from "../../os/store";
+import type { IconName } from "../../ui/icons";
 
 export const ISTANBUL = { lat: 41.01, lon: 28.97, place: "İstanbul" };
 const STALE_MS = 30 * 60_000;
@@ -38,9 +38,13 @@ export async function loadWeather(lat: number, lon: number, place: string): Prom
   if (!res.ok) throw new Error(`Open-Meteo ${res.status}`);
   const data = (await res.json()) as ForecastResponse;
   const nowHour = new Date().getHours();
-  const from = Math.max(0, data.hourly.time.findIndex(t => new Date(t).getHours() === nowHour));
+  const from = Math.max(
+    0,
+    data.hourly.time.findIndex(t => new Date(t).getHours() === nowHour),
+  );
   const weather: Weather = {
     place,
+    at: Date.now(),
     temp: Math.round(data.current.temperature_2m),
     code: data.current.weather_code,
     isDay: data.current.is_day === 1,

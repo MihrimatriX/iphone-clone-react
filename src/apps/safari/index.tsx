@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { type FormEvent, useState } from "react";
 import { AppFrame } from "../../ui/AppFrame";
 import { Glass } from "../../ui/Glass";
 import { Icon } from "../../ui/icons";
@@ -29,7 +29,14 @@ function AddressBar({ url, onGo }: { url: string | null; onGo: (url: string) => 
     return (
       <form onSubmit={submit}>
         <Glass shape="pill" className={s.address}>
-          <input autoFocus value={draft} onChange={e => setDraft(e.target.value)} onBlur={() => setEditing(false)} placeholder={PLACEHOLDER} aria-label="Adres" />
+          <input
+            autoFocus
+            value={draft}
+            onChange={e => setDraft(e.target.value)}
+            onBlur={() => setEditing(false)}
+            placeholder={PLACEHOLDER}
+            aria-label="Adres"
+          />
         </Glass>
       </form>
     );
@@ -43,10 +50,11 @@ function AddressBar({ url, onGo }: { url: string | null; onGo: (url: string) => 
 }
 
 export default function Safari() {
-  const [tabs, setTabs] = useState<BrowserTab[]>(() => [newTab()]);
-  const [activeId, setActiveId] = useState(() => tabs[0]!.id);
+  const [first] = useState(newTab);
+  const [tabs, setTabs] = useState<BrowserTab[]>([first]);
+  const [activeId, setActiveId] = useState(first.id);
   const [showTabs, setShowTabs] = useState(false);
-  const tab = tabs.find(t => t.id === activeId) ?? tabs[0]!;
+  const tab = tabs.find(t => t.id === activeId) ?? tabs[0] ?? first;
   const url = current(tab);
 
   const update = (fn: (t: BrowserTab) => BrowserTab) => setTabs(all => all.map(t => (t.id === tab.id ? fn(t) : t)));
@@ -68,10 +76,18 @@ export default function Safari() {
     <div className={s.chrome}>
       <AddressBar url={url} onGo={open} />
       <div className={s.toolbar}>
-        <button aria-label="Geri" disabled={tab.pos === 0} onClick={() => go(-1)}><Icon name="chevronLeft" size={22} /></button>
-        <button aria-label="İleri" disabled={tab.pos >= tab.stack.length - 1} onClick={() => go(1)}><Icon name="chevronRight" size={22} /></button>
-        <button aria-label="Başlangıç sayfası" onClick={() => open(null)}><Icon name="book" size={22} /></button>
-        <button aria-label={`Sekmeler (${tabs.length})`} className={s.tabCount} onClick={() => setShowTabs(true)}>{tabs.length}</button>
+        <button aria-label="Geri" disabled={tab.pos === 0} onClick={() => go(-1)}>
+          <Icon name="chevronLeft" size={22} />
+        </button>
+        <button aria-label="İleri" disabled={tab.pos >= tab.stack.length - 1} onClick={() => go(1)}>
+          <Icon name="chevronRight" size={22} />
+        </button>
+        <button aria-label="Başlangıç sayfası" onClick={() => open(null)}>
+          <Icon name="book" size={22} />
+        </button>
+        <button aria-label={`Sekmeler (${tabs.length})`} className={s.tabCount} onClick={() => setShowTabs(true)}>
+          {tabs.length}
+        </button>
       </div>
     </div>
   );
@@ -86,12 +102,16 @@ export default function Safari() {
             return (
               <div key={t.id} className={s.tabCard} data-active={t.id === tab.id}>
                 <button onClick={() => selectTab(t.id)}>{tabUrl ? hostOf(tabUrl) : "Başlangıç Sayfası"}</button>
-                <button aria-label="Sekmeyi kapat" onClick={() => closeTab(t.id)}><Icon name="xmark" size={14} /></button>
+                <button aria-label="Sekmeyi kapat" onClick={() => closeTab(t.id)}>
+                  <Icon name="xmark" size={14} />
+                </button>
               </div>
             );
           })}
         </div>
-        <button className={s.newTab} onClick={addTab}><Icon name="plus" size={18} /> Yeni Sekme</button>
+        <button className={s.newTab} onClick={addTab}>
+          <Icon name="plus" size={18} /> Yeni Sekme
+        </button>
       </Sheet>
     </AppFrame>
   );

@@ -4,7 +4,7 @@ import { haptic } from "../lib/haptics";
 import { screenScale } from "../lib/util";
 import { spring } from "../ui/motion";
 import s from "./Edges.module.css";
-import { classifyBottomSwipe, classifyTopSwipe, type BottomSwipe } from "./gestures";
+import { type BottomSwipe, classifyBottomSwipe, classifyTopSwipe } from "./gestures";
 import { unlock } from "./LockScreen";
 import { useOS } from "./store";
 

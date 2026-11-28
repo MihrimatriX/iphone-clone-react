@@ -3,17 +3,31 @@ import { useReducer } from "react";
 import { haptic } from "../../lib/haptics";
 import { cx } from "../../lib/util";
 import { AppFrame } from "../../ui/AppFrame";
-import { activeOp, clearLabel, display, initial, press, type Key } from "./logic";
 import s from "./Calculator.module.css";
+import { activeOp, clearLabel, display, initial, type Key, press } from "./logic";
 
 type Pad = { key: Key; label?: string; kind: "fn" | "num" | "op"; wide?: boolean; aria?: string };
 
 const PAD: Pad[] = [
-  { key: "clear", kind: "fn" }, { key: "±", kind: "fn", aria: "Artı eksi" }, { key: "%", kind: "fn", aria: "Yüzde" }, { key: "÷", kind: "op", aria: "Bölü" },
-  { key: "7", kind: "num" }, { key: "8", kind: "num" }, { key: "9", kind: "num" }, { key: "×", kind: "op", aria: "Çarpı" },
-  { key: "4", kind: "num" }, { key: "5", kind: "num" }, { key: "6", kind: "num" }, { key: "-", label: "−", kind: "op", aria: "Eksi" },
-  { key: "1", kind: "num" }, { key: "2", kind: "num" }, { key: "3", kind: "num" }, { key: "+", kind: "op", aria: "Artı" },
-  { key: "0", kind: "num", wide: true }, { key: ".", label: ",", kind: "num", aria: "Virgül" }, { key: "=", kind: "op", aria: "Eşittir" },
+  { key: "clear", kind: "fn" },
+  { key: "±", kind: "fn", aria: "Artı eksi" },
+  { key: "%", kind: "fn", aria: "Yüzde" },
+  { key: "÷", kind: "op", aria: "Bölü" },
+  { key: "7", kind: "num" },
+  { key: "8", kind: "num" },
+  { key: "9", kind: "num" },
+  { key: "×", kind: "op", aria: "Çarpı" },
+  { key: "4", kind: "num" },
+  { key: "5", kind: "num" },
+  { key: "6", kind: "num" },
+  { key: "-", label: "−", kind: "op", aria: "Eksi" },
+  { key: "1", kind: "num" },
+  { key: "2", kind: "num" },
+  { key: "3", kind: "num" },
+  { key: "+", kind: "op", aria: "Artı" },
+  { key: "0", kind: "num", wide: true },
+  { key: ".", label: ",", kind: "num", aria: "Virgül" },
+  { key: "=", kind: "op", aria: "Eşittir" },
 ];
 
 const CLEAR_ARIA = { AC: "Tümünü temizle", C: "Temizle" };

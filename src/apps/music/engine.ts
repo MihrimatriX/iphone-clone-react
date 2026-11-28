@@ -1,6 +1,6 @@
 import { audio } from "../../lib/sound";
 import { useOS } from "../../os/store";
-import { tracks, type Track } from "./tracks";
+import { type Track, trackAt, tracks } from "./tracks";
 
 const STEPS_PER_BAR = 16;
 const LOOKAHEAD_S = 0.15;
@@ -14,7 +14,7 @@ let stepTime = 0;
 /** AudioContext time at which step 0 played (or would have), for the progress bar. */
 let origin = 0;
 
-const currentTrack = (): Track => tracks[useOS.getState().music.track] ?? tracks[0]!;
+const currentTrack = (): Track => trackAt(useOS.getState().music.track);
 const stepSeconds = (t: Track) => 60 / t.bpm / 4;
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
 

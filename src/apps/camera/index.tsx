@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { haptic } from "../../lib/haptics";
 import { shutter } from "../../lib/sound";
 import { listPhotos, savePhoto } from "../../lib/storage";
@@ -13,7 +13,10 @@ type Facing = "environment" | "user";
 type Status = "starting" | "live" | "denied";
 const CAPTURE = { w: 1080, h: 1440, quality: 0.9 };
 
-const stop = (stream: MediaStream) => stream.getTracks().forEach(track => track.stop());
+const stop = (stream: MediaStream) =>
+  stream.getTracks().forEach(track => {
+    track.stop();
+  });
 
 /** Live camera stream; stops every track on unmount or when the lens flips. */
 function useCamera(facing: Facing) {
@@ -51,7 +54,7 @@ function capture(video: HTMLVideoElement | null, mirror: boolean): Promise<Blob 
   canvas.height = CAPTURE.h;
   const ctx = canvas.getContext("2d");
   if (!ctx) return Promise.resolve(null);
-  if (video && video.videoWidth) {
+  if (video?.videoWidth) {
     const scale = Math.max(CAPTURE.w / video.videoWidth, CAPTURE.h / video.videoHeight);
     const w = video.videoWidth * scale;
     const h = video.videoHeight * scale;
@@ -74,11 +77,11 @@ export default function Camera() {
   const [thumb, setThumb] = useState<string | null>(null);
   const thumbUrl = useRef<string | null>(null);
 
-  const showThumb = (blob: Blob) => {
+  const showThumb = useCallback((blob: Blob) => {
     if (thumbUrl.current) URL.revokeObjectURL(thumbUrl.current);
     thumbUrl.current = URL.createObjectURL(blob);
     setThumb(thumbUrl.current);
-  };
+  }, []);
 
   useEffect(() => {
     void listPhotos().then(([latest]) => {
@@ -87,7 +90,7 @@ export default function Camera() {
     return () => {
       if (thumbUrl.current) URL.revokeObjectURL(thumbUrl.current);
     };
-  }, []);
+  }, [showThumb]);
 
   const takePhoto = async () => {
     shutter();
@@ -102,7 +105,14 @@ export default function Camera() {
   return (
     <AppFrame dark background="#000">
       <div className={s.viewfinder}>
-        <video ref={video} className={s.video} style={{ transform: facing === "user" ? "scaleX(-1)" : undefined }} autoPlay playsInline muted />
+        <video
+          ref={video}
+          className={s.video}
+          style={{ transform: facing === "user" ? "scaleX(-1)" : undefined }}
+          autoPlay
+          playsInline
+          muted
+        />
         {status === "denied" && (
           <div className={s.fallback}>
             <Icon name="camera" size={44} />
@@ -111,7 +121,9 @@ export default function Camera() {
           </div>
         )}
         <AnimatePresence>
-          {flash > 0 && <motion.div key={flash} className={s.flash} initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ duration: 0.35 }} />}
+          {flash > 0 && (
+            <motion.div key={flash} className={s.flash} initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ duration: 0.35 }} />
+          )}
         </AnimatePresence>
       </div>
       <div className={s.mode}>FOTOĞRAF</div>
@@ -120,7 +132,13 @@ export default function Camera() {
           {thumb && <img src={thumb} alt="" />}
         </button>
         <button className={s.shutter} aria-label="Fotoğraf çek" onClick={() => void takePhoto()} />
-        <Glass interactive shape="circle" className={s.flip} aria-label="Kamerayı çevir" onClick={() => setFacing(f => (f === "user" ? "environment" : "user"))}>
+        <Glass
+          interactive
+          shape="circle"
+          className={s.flip}
+          aria-label="Kamerayı çevir"
+          onClick={() => setFacing(f => (f === "user" ? "environment" : "user"))}
+        >
           <Icon name="refresh" size={22} />
         </Glass>
       </div>

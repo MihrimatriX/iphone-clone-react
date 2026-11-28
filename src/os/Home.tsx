@@ -1,6 +1,6 @@
 import { useDrag } from "@use-gesture/react";
-import { animate, AnimatePresence, motion, useMotionValue } from "motion/react";
-import { useEffect, useState, type MouseEvent } from "react";
+import { AnimatePresence, animate, motion, useMotionValue } from "motion/react";
+import { type MouseEvent, useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { haptic } from "../lib/haptics";
 import { cx, screenScale } from "../lib/util";
@@ -9,16 +9,16 @@ import { Icon } from "../ui/icons";
 import { spring } from "../ui/motion";
 import { pageAfterSwipe, SWIPE } from "./gestures";
 import s from "./Home.module.css";
-import { AppTile, FolderOverlay, FolderTile, ProjectTile, type Folder } from "./HomeTiles";
+import { AppTile, type Folder, FolderOverlay, FolderTile, ProjectTile } from "./HomeTiles";
 import { useOS } from "./store";
-import { wallpaperOf } from "./wallpapers";
 import { Widget, type WidgetKind } from "./Widgets";
+import { wallpaperOf } from "./wallpapers";
 
 type Cell = string | { widget: WidgetKind } | Folder | { project: string };
 
 /**
- * iOS grid: 4 columns × 6 rows, a widget takes 2×2. Page 1 is full: 12 non-dock apps minus the two in the
- * folder leave 11 icons, so the clock widget fills rows 5–6 and the last cell stays empty like on an iPhone.
+ * iOS grid: 4 columns × 6 rows, a widget takes 2×2. Page 1 is full: three widgets, ten icons, the Araçlar
+ * folder and Maps in the last cell beside the clock widget.
  */
 const PAGE_ONE: Cell[] = [
   { widget: "weather" },
@@ -26,7 +26,10 @@ const PAGE_ONE: Cell[] = [
   ...["calendar", "photos", "camera", "weather", "notes", "reminders", "contacts", "settings", "appstore", "projects"],
   { widget: "clock" },
   { folder: "Araçlar", apps: ["calculator", "clock"] },
+  "maps",
 ];
+/** Page 2 always starts with these; App Store installs follow them. */
+const PAGE_TWO_APPS = ["mail", "wallet"];
 const DOCK = ["phone", "safari", "messages", "music"];
 const PAGE_W = 390;
 /** iOS zooms the home screen into the tapped icon while the app grows out of it. */
@@ -39,14 +42,19 @@ function renderCell(cell: Cell, openFolder: (f: Folder) => void) {
   return <FolderTile key={cell.folder} folder={cell} onOpen={() => openFolder(cell)} />;
 }
 
-/** App Store installs get page 2, which only exists once something is installed. */
+/** Page 2: Mail and Wallet, then App Store installs. */
 // ponytail: page 2 holds 24 icons (7 projects exist); paginate when data outgrows it.
-const pagesWith = (installed: string[]): Cell[][] =>
-  installed.length ? [PAGE_ONE, installed.map(project => ({ project }))] : [PAGE_ONE];
+const pagesWith = (installed: string[]): Cell[][] => [PAGE_ONE, [...PAGE_TWO_APPS, ...installed.map(project => ({ project }))]];
 
 export function Home() {
   const os = useOS(
-    useShallow(st => ({ wallpaper: st.wallpaper, jiggle: st.jiggle, installed: st.installed, appOpen: st.openApp !== null, origin: st.origin })),
+    useShallow(st => ({
+      wallpaper: st.wallpaper,
+      jiggle: st.jiggle,
+      installed: st.installed,
+      appOpen: st.openApp !== null,
+      origin: st.origin,
+    })),
   );
   const pages = pagesWith(os.installed);
   const [page, setPage] = useState(0);
@@ -62,7 +70,8 @@ export function Home() {
     setPage(next);
     animate(x, -next * PAGE_W, spring());
   };
-  // Uninstalling the last project removes page 2 under the user's feet.
+  // Safety net if the page count ever shrinks under the user's feet.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: run only when the page count changes, not on every swipe.
   useEffect(() => {
     if (page >= pages.length) goToPage(pages.length - 1);
   }, [pages.length]);
@@ -86,6 +95,8 @@ export function Home() {
   const zoomOrigin = os.origin ? `${os.origin.x}px ${os.origin.y}px` : "50% 50%";
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: a tap on empty wallpaper ends jiggle mode; Esc does the same from the keyboard.
+    // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard users leave jiggle mode with Esc.
     <div className={s.home} data-tone={tone} onClick={exitJiggleOnBackground}>
       <motion.div
         className={s.content}
@@ -96,6 +107,7 @@ export function Home() {
         <div className={s.viewport} {...bind()}>
           <motion.div className={s.pages} style={{ x }} data-swiping={swiping || undefined}>
             {pages.map((cells, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: pages are positional; page 2 is always the App Store page.
               <div key={i} className={s.page} aria-hidden={i !== page} inert={i !== page}>
                 {cells.map(cell => renderCell(cell, setFolder))}
               </div>
@@ -106,11 +118,19 @@ export function Home() {
           {showDots ? (
             <Glass key="dots" shape="pill" className={s.dots} aria-label={`Sayfa ${page + 1} / ${pages.length}`} {...fade}>
               {pages.map((_, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: one dot per page position.
                 <span key={i} className={cx(s.dot, i === page && s.dotOn)} />
               ))}
             </Glass>
           ) : (
-            <Glass key="search" interactive shape="pill" className={s.search} onClick={() => useOS.setState({ overlay: "spotlight" })} {...fade}>
+            <Glass
+              key="search"
+              interactive
+              shape="pill"
+              className={s.search}
+              onClick={() => useOS.setState({ overlay: "spotlight" })}
+              {...fade}
+            >
               <Icon name="search" size={13} />
               Ara
             </Glass>
@@ -133,4 +153,9 @@ export function Home() {
   );
 }
 
-const fade = { initial: { opacity: 0, scale: 0.9 }, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0, scale: 0.9 }, transition: { duration: 0.18 } };
+const fade = {
+  initial: { opacity: 0, scale: 0.9 },
+  animate: { opacity: 1, scale: 1 },
+  exit: { opacity: 0, scale: 0.9 },
+  transition: { duration: 0.18 },
+};

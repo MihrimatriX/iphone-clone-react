@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { skip, togglePlay } from "../apps/music/engine";
-import { tracks } from "../apps/music/tracks";
+import { trackAt } from "../apps/music/tracks";
 import { haptic } from "../lib/haptics";
 import { cx } from "../lib/util";
 import { Glass } from "../ui/Glass";
@@ -13,7 +13,7 @@ const HOLD_MS = 350;
 
 export function NowPlaying() {
   const music = useOS(st => st.music);
-  const track = tracks[music.track] ?? tracks[0]!;
+  const track = trackAt(music.track);
   return (
     <Glass className={s.player}>
       <span className={s.cover} style={{ background: track.cover }} />
@@ -21,9 +21,15 @@ export function NowPlaying() {
         <b>{track.title}</b>
         <small>{track.artist}</small>
       </span>
-      <button aria-label="Önceki" onClick={() => skip(-1)}><Icon name="prev" size={20} /></button>
-      <button aria-label="Oynat/Duraklat" onClick={togglePlay}><Icon name={music.playing ? "pause" : "play"} size={24} /></button>
-      <button aria-label="Sonraki" onClick={() => skip(1)}><Icon name="next" size={20} /></button>
+      <button aria-label="Önceki" onClick={() => skip(-1)}>
+        <Icon name="prev" size={20} />
+      </button>
+      <button aria-label="Oynat/Duraklat" onClick={togglePlay}>
+        <Icon name={music.playing ? "pause" : "play"} size={24} />
+      </button>
+      <button aria-label="Sonraki" onClick={() => skip(1)}>
+        <Icon name="next" size={20} />
+      </button>
     </Glass>
   );
 }

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { haptic } from "../../lib/haptics";
-import { useOS, type OS } from "../../os/store";
+import { type OS, useOS } from "../../os/store";
 import { AppFrame } from "../../ui/AppFrame";
 import { Avatar } from "../../ui/Avatar";
 import { Icon, type IconName } from "../../ui/icons";
@@ -59,7 +59,11 @@ function SearchField({ value, onChange }: { value: string; onChange: (v: string)
     <label className={s.search}>
       <Icon name="search" size={17} />
       <input value={value} onChange={e => onChange(e.target.value)} placeholder="Ara" aria-label="Ayarlarda ara" />
-      {value && <button aria-label="Temizle" className={s.clear} onClick={() => onChange("")}><Icon name="xmark" size={10} /></button>}
+      {value && (
+        <button aria-label="Temizle" className={s.clear} onClick={() => onChange("")}>
+          <Icon name="xmark" size={10} />
+        </button>
+      )}
     </label>
   );
 }
@@ -82,7 +86,11 @@ export default function Settings() {
     <AppFrame title="Ayarlar">
       <SearchField value={query} onChange={setQuery} />
       {q ? (
-        hits.length ? <Section>{hits.map(row)}</Section> : <p className={s.noResults}>“{query.trim()}” için sonuç yok</p>
+        hits.length ? (
+          <Section>{hits.map(row)}</Section>
+        ) : (
+          <p className={s.noResults}>“{query.trim()}” için sonuç yok</p>
+        )
       ) : (
         <>
           <Section>
@@ -98,19 +106,41 @@ export default function Settings() {
           <Section>{[E.airplane, E.wifi, E.bluetooth].map(row)}</Section>
           <Section header="Ses ve Dokunuş">
             {[E.sound, E.haptics, E.silent].map(row)}
-            <Row label={<Slider label="Ses düzeyi" value={os.volume} ends={["speakerSlash", "speaker"]} onChange={volume => set({ volume })} />} />
+            <Row
+              label={
+                <Slider label="Ses düzeyi" value={os.volume} ends={["speakerSlash", "speaker"]} onChange={volume => set({ volume })} />
+              }
+            />
           </Section>
           <Section>{[E.focus].map(row)}</Section>
           <Section header="Ekran ve Parlaklık">
             {[E.dark].map(row)}
-            <Row label={<Slider label="Parlaklık" value={os.brightness} ends={["sun", "sun"]} onChange={brightness => set({ brightness })} />} />
-            <Row label={<Slider label="Metin boyutu" value={textValue} ends={["textSize", "textSize"]} onChange={v => set({ textScale: TEXT_SCALE.min + v * (TEXT_SCALE.max - TEXT_SCALE.min) })} />} />
+            <Row
+              label={<Slider label="Parlaklık" value={os.brightness} ends={["sun", "sun"]} onChange={brightness => set({ brightness })} />}
+            />
+            <Row
+              label={
+                <Slider
+                  label="Metin boyutu"
+                  value={textValue}
+                  ends={["textSize", "textSize"]}
+                  onChange={v => set({ textScale: TEXT_SCALE.min + v * (TEXT_SCALE.max - TEXT_SCALE.min) })}
+                />
+              }
+            />
           </Section>
-          <Section header="Pil" footer="Düşük Güç Modu, pil şarj edilene kadar arka plan etkinliğini azaltır.">{[E.lowPower].map(row)}</Section>
+          <Section header="Pil" footer="Düşük Güç Modu, pil şarj edilene kadar arka plan etkinliğini azaltır.">
+            {[E.lowPower].map(row)}
+          </Section>
           <Section header="Kişiselleştirme" footer="Eylem düğmesi, telefonun sol yanındaki üst tuştur (klavyede M).">
             {row(E.wallpaper)}
             <Row label="Eylem Düğmesi" icon="bolt" iconColor="var(--orange)">
-              <select className={s.select} value={os.action} aria-label="Eylem düğmesi" onChange={e => set({ actionButton: e.target.value === "flashlight" ? "flashlight" : "silent" })}>
+              <select
+                className={s.select}
+                value={os.action}
+                aria-label="Eylem düğmesi"
+                onChange={e => set({ actionButton: e.target.value === "flashlight" ? "flashlight" : "silent" })}
+              >
                 <option value="silent">Sessiz Mod</option>
                 <option value="flashlight">El Feneri</option>
               </select>
@@ -124,7 +154,9 @@ export default function Settings() {
       )}
       <Sheet open={confirmReset} onClose={() => setConfirmReset(false)} title="Her şey silinsin mi?">
         <p className={s.warn}>Ayarlar, notlar, mesajlar ve fotoğraflar kalıcı olarak silinir.</p>
-        <button className={s.danger} onClick={resetEverything}>Sıfırla</button>
+        <button className={s.danger} onClick={resetEverything}>
+          Sıfırla
+        </button>
       </Sheet>
     </AppFrame>
   );

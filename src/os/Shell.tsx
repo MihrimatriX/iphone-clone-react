@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useMotionValueEvent } from "motion/react";
-import { useEffect, useState, type CSSProperties, type PointerEvent } from "react";
+import { type CSSProperties, type PointerEvent, useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useClockWatcher } from "../apps/clock/timer";
 import { appById } from "../apps/registry";
@@ -42,7 +42,14 @@ function VolumeHud() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div className={s.hud} role="status" aria-label={`Ses %${Math.round(volume * 100)}`} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
+        <motion.div
+          className={s.hud}
+          role="status"
+          aria-label={`Ses %${Math.round(volume * 100)}`}
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -20 }}
+        >
           <span className={s.hudFill} style={{ height: `${volume * 100}%` }} />
           <Icon name={volume === 0 ? "speakerSlash" : "speaker"} size={16} className={s.hudIcon} />
         </motion.div>
@@ -55,8 +62,14 @@ function VolumeHud() {
 export function Shell() {
   const os = useOS(
     useShallow(st => ({
-      dark: st.dark, brightness: st.brightness, textScale: st.textScale, wallpaper: st.wallpaper,
-      locked: st.locked, screenOn: st.screenOn, overlay: st.overlay, openApp: st.openApp,
+      dark: st.dark,
+      brightness: st.brightness,
+      textScale: st.textScale,
+      wallpaper: st.wallpaper,
+      locked: st.locked,
+      screenOn: st.screenOn,
+      overlay: st.overlay,
+      openApp: st.openApp,
     })),
   );
   useClockWatcher();

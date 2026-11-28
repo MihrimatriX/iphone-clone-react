@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { useState, type MouseEvent } from "react";
+import { type MouseEvent, useState } from "react";
 import { haptic } from "../../lib/haptics";
 import { originOf } from "../../lib/util";
 import { useOS } from "../../os/store";
@@ -9,8 +9,7 @@ import s from "./GetButton.module.css";
 const DOWNLOAD_S = 1.2;
 const RING_R = 14;
 
-const install = (id: string) =>
-  useOS.setState(st => ({ installed: st.installed.includes(id) ? st.installed : [...st.installed, id] }));
+const install = (id: string) => useOS.setState(st => ({ installed: st.installed.includes(id) ? st.installed : [...st.installed, id] }));
 
 export const uninstall = (id: string) => useOS.setState(st => ({ installed: st.installed.filter(i => i !== id) }));
 
@@ -26,8 +25,14 @@ export function GetButton({ id }: { id: string }) {
 
   if (loading) {
     return (
-      <motion.span className={s.ring} role="progressbar" aria-label="Yükleniyor" initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
-        <svg viewBox="0 0 32 32" width={32} height={32}>
+      <motion.span
+        className={s.ring}
+        role="progressbar"
+        aria-label="Yükleniyor"
+        initial={{ scale: 0.5, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+      >
+        <svg viewBox="0 0 32 32" width={32} height={32} aria-hidden="true">
           <circle cx={16} cy={16} r={RING_R} className={s.track} />
           <motion.circle
             cx={16}

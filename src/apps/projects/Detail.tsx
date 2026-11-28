@@ -8,6 +8,7 @@ import { openUrl, type Project } from "./data";
 import s from "./Projects.module.css";
 
 export function Detail({ project, onBack }: { project: Project; onBack: () => void }) {
+  const { repo } = project;
   const openRepo = (repo: string) => {
     haptic("light");
     openUrl(repo);
@@ -19,8 +20,8 @@ export function Detail({ project, onBack }: { project: Project; onBack: () => vo
         <Icon name={project.icon} size={72} />
         <h1>{project.name}</h1>
         <p>{project.tagline}</p>
-        {project.repo && (
-          <Glass interactive shape="pill" className={s.heroButton} onClick={() => openRepo(project.repo!)}>
+        {repo && (
+          <Glass interactive shape="pill" className={s.heroButton} onClick={() => openRepo(repo)}>
             <Icon name="globe" size={18} />
             GitHub'da aç
           </Glass>

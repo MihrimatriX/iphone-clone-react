@@ -1,0 +1,151 @@
+/* Overlapping stack: each card shows its top band; the last one shows in full. */
+.stack {
+  list-style: none;
+  margin: 0 16px 8px;
+  padding: 0;
+}
+.stack li + li {
+  margin-top: -150px;
+}
+.stackItem {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  transition: translate 0.25s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.stackItem:hover,
+.stackItem:focus-visible {
+  translate: 0 -8px;
+}
+
+.card {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.586;
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-sizing: border-box;
+  color: #1c1c1e;
+  text-align: left;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.35),
+    0 -2px 12px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+.onDark {
+  color: #fff;
+}
+.issuer {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.2px;
+}
+.chip {
+  position: absolute;
+  left: 18px;
+  top: 46%;
+  width: 40px;
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f6e27a, #cb9b51 60%, #f6e27a);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+.number {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+.contactless {
+  position: absolute;
+  right: 18px;
+  top: 46%;
+  rotate: 90deg;
+  opacity: 0.8;
+}
+.pass {
+  aspect-ratio: 1.9;
+}
+.passHeadline {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.heading {
+  margin: 22px 20px 10px;
+  font-size: var(--fs-title3);
+}
+
+.hero {
+  margin: 0 16px;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  margin: 18px 16px 8px;
+}
+.payButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 50px;
+  font-weight: 600;
+  color: var(--label);
+}
+
+.passFull {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0 16px 24px;
+  padding: 18px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+.passTop {
+  font-size: 17px;
+}
+.route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.eventName {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.15;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+.fields dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.fields dd {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.code {
+  align-self: center;
+  width: 170px;
+  height: 170px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff;
+}

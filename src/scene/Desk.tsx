@@ -1,5 +1,5 @@
 import { RoundedBox, useTexture } from "@react-three/drei";
-import { useMemo, type ReactNode } from "react";
+import { type ReactNode, useMemo } from "react";
 import { RepeatWrapping, SRGBColorSpace, Vector3 } from "three";
 import { PHONE } from "./geometry";
 
@@ -29,7 +29,12 @@ export function Mount({ children }: { children: ReactNode }) {
     <group position={MOUNT} rotation-x={-LEAN}>
       <group position={[0, PHONE.h / 2, PHONE.d / 2]}>{children}</group>
       {/* Ends below the camera plateau so the bump never touches it. */}
-      <RoundedBox args={[STAND.width - 1.6, STAND.back, STAND.plate]} radius={0.12} position={[0, STAND.back / 2, -STAND.plate / 2]} castShadow>
+      <RoundedBox
+        args={[STAND.width - 1.6, STAND.back, STAND.plate]}
+        radius={0.12}
+        position={[0, STAND.back / 2, -STAND.plate / 2]}
+        castShadow
+      >
         <meshStandardMaterial {...ALUMINIUM} />
       </RoundedBox>
     </group>
@@ -39,10 +44,21 @@ export function Mount({ children }: { children: ReactNode }) {
 export function Stand() {
   return (
     <group>
-      <RoundedBox args={[STAND.width, STAND.base, BASE_FRONT - BASE_BACK]} radius={0.12} position={[0, STAND.base / 2, (BASE_FRONT + BASE_BACK) / 2]} castShadow receiveShadow>
+      <RoundedBox
+        args={[STAND.width, STAND.base, BASE_FRONT - BASE_BACK]}
+        radius={0.12}
+        position={[0, STAND.base / 2, (BASE_FRONT + BASE_BACK) / 2]}
+        castShadow
+        receiveShadow
+      >
         <meshStandardMaterial {...ALUMINIUM} />
       </RoundedBox>
-      <RoundedBox args={[STAND.width, STAND.lip.h, STAND.lip.d]} radius={0.12} position={[0, STAND.base + STAND.lip.h / 2 - 0.05, BASE_FRONT - STAND.lip.d / 2 - 0.15]} castShadow>
+      <RoundedBox
+        args={[STAND.width, STAND.lip.h, STAND.lip.d]}
+        radius={0.12}
+        position={[0, STAND.base + STAND.lip.h / 2 - 0.05, BASE_FRONT - STAND.lip.d / 2 - 0.15]}
+        castShadow
+      >
         <meshStandardMaterial {...ALUMINIUM} />
       </RoundedBox>
     </group>
@@ -56,6 +72,7 @@ export function Stand() {
 function usePbr(id: string, repeat: [number, number]) {
   const dir = `assets/textures/${id}`;
   const { map, normalMap, arm } = useTexture({ map: `${dir}/diff.jpg`, normalMap: `${dir}/nor.jpg`, arm: `${dir}/arm.jpg` });
+  // biome-ignore lint/correctness/useExhaustiveDependencies: callers pass `repeat` as a literal; the textures are what changes.
   return useMemo(() => {
     for (const t of [map, normalMap, arm]) {
       t.wrapS = t.wrapT = RepeatWrapping;
@@ -73,7 +90,9 @@ export function Desk() {
   const walnut = usePbr("black_walnut_veneer_01", [DESK.w / 100, DESK.d / 100]);
   const parquet = usePbr("herringbone_parquet", [ROOM.w / 120, ROOM.w / 120]);
   const plaster = usePbr("painted_plaster_wall", [ROOM.w / 150, ROOM.h / 150]);
-  const legs = [-1, 1].flatMap(sx => [-1, 1].map(sz => [sx * (DESK.w / 2 - LEG), -DESK.height / 2, (DESK.front + BACK) / 2 + sz * (DESK.d / 2 - LEG)] as const));
+  const legs = [-1, 1].flatMap(sx =>
+    [-1, 1].map(sz => [sx * (DESK.w / 2 - LEG), -DESK.height / 2, (DESK.front + BACK) / 2 + sz * (DESK.d / 2 - LEG)] as const),
+  );
   return (
     <group>
       <mesh position={[0, -DESK.thickness / 2, DESK.front - DESK.d / 2]} receiveShadow castShadow>

@@ -5,8 +5,8 @@ import { AppFrame } from "../../ui/AppFrame";
 import { AppIcon } from "../../ui/AppIcon";
 import { Icon } from "../../ui/icons";
 import { Chips } from "./Chips";
-import { projectById, projects } from "./data";
 import { Detail } from "./Detail";
+import { projectById, projects } from "./data";
 import s from "./Projects.module.css";
 import { Resume } from "./Resume";
 

@@ -65,11 +65,15 @@
   height: 24px;
   border-radius: 50%;
   box-shadow: inset 0 0 0 1.5px var(--label-3);
-  transition: background 0.2s, box-shadow 0.2s;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
 }
 .checked {
   background: var(--list);
-  box-shadow: inset 0 0 0 1.5px var(--list), inset 0 0 0 4px var(--bg);
+  box-shadow:
+    inset 0 0 0 1.5px var(--list),
+    inset 0 0 0 4px var(--bg);
 }
 
 .text {

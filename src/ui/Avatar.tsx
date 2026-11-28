@@ -1,11 +1,4 @@
-const GRADIENTS = [
-  "#ff9a8b, #ff6a88",
-  "#7f7fd5, #86a8e7",
-  "#43cea2, #185a9d",
-  "#f7971e, #ffd200",
-  "#a18cd1, #fbc2eb",
-  "#56ccf2, #2f80ed",
-];
+const GRADIENTS = ["#ff9a8b, #ff6a88", "#7f7fd5, #86a8e7", "#43cea2, #185a9d", "#f7971e, #ffd200", "#a18cd1, #fbc2eb", "#56ccf2, #2f80ed"];
 
 export const initialsOf = (name: string) =>
   name

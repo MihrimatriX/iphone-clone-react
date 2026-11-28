@@ -27,7 +27,9 @@
   text-align: left;
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-  transition: transform 0.42s cubic-bezier(0.3, 1.45, 0.55, 1), filter 0.3s;
+  transition:
+    transform 0.42s cubic-bezier(0.3, 1.45, 0.55, 1),
+    filter 0.3s;
 }
 .widget:active {
   transform: scale(0.95);

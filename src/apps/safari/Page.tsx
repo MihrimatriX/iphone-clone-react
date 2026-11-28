@@ -68,9 +68,19 @@ export function Page({ url, onOpen }: { url: string | null; onOpen: (url: string
         <Icon name="lock" size={30} />
         <b>{hostOf(url)} burada açılamıyor</b>
         <span>Site, başka sayfaların içine gömülmeyi X-Frame-Options / CSP ile engelliyor.</span>
-        <a href={url} target="_blank" rel="noreferrer">Yeni sekmede aç</a>
+        <a href={url} target="_blank" rel="noreferrer">
+          Yeni sekmede aç
+        </a>
       </Glass>
     );
   }
-  return <iframe className={s.frame} src={url} title={hostOf(url)} sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerPolicy="no-referrer" />;
+  return (
+    <iframe
+      className={s.frame}
+      src={url}
+      title={hostOf(url)}
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+      referrerPolicy="no-referrer"
+    />
+  );
 }

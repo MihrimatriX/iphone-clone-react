@@ -4,8 +4,8 @@ import { useOS } from "../../os/store";
 import { AppFrame } from "../../ui/AppFrame";
 import { Icon } from "../../ui/icons";
 import { Row, Section } from "../../ui/List";
-import { LISTS, SMART } from "./lists";
 import { ListView, type View } from "./ListView";
+import { LISTS, SMART } from "./lists";
 import { NewReminder } from "./NewReminder";
 import s from "./Reminders.module.css";
 

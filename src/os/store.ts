@@ -1,8 +1,8 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { IconName } from "../ui/icons";
-import { seedAlarms, seedCalls, seedContacts, seedEvents, seedNotes, seedNotifs, seedReminders, seedThreads } from "./seed";
-import type { AppId, Notif, Overlay, Point, Weather } from "./types";
+import { seedAlarms, seedCalls, seedContacts, seedEvents, seedMails, seedNotes, seedNotifs, seedReminders, seedThreads } from "./seed";
+import type { AppId, Notif, Overlay, Payment, Point, Weather } from "./types";
 
 export type * from "./types";
 
@@ -38,6 +38,12 @@ const data = {
   contacts: seedContacts,
   events: seedEvents,
   reminders: seedReminders,
+  mails: seedMails,
+  /** Wallet: the card Pay uses, and payments made from it. */
+  defaultCard: "lale",
+  payments: [] as Payment[],
+  /** Maps: where the map was left, so it reopens there. */
+  mapView: { lat: 41.0256, lon: 28.9741, zoom: 13 },
   weather: null as Weather | null,
   /** Project ids "installed" from App Store; each gets a home screen icon. */
   installed: [] as string[],
@@ -106,8 +112,7 @@ export const useOS = create<OS>()(
           recents: s.recents.filter(r => r !== id),
           openApp: s.openApp === id ? null : s.openApp,
         })),
-      power: () =>
-        set(s => (s.screenOn ? { screenOn: false, locked: true, overlay: null, jiggle: false } : { screenOn: true })),
+      power: () => set(s => (s.screenOn ? { screenOn: false, locked: true, overlay: null, jiggle: false } : { screenOn: true })),
       setVolume: v => set({ volume: clamp01(v), volumeHudAt: Date.now() }),
       kick: amp => set({ shake: { amp, at: performance.now() } }),
       showToast: (icon, text) => set({ toast: { icon, text, at: Date.now() } }),

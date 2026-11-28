@@ -1,6 +1,6 @@
 import { useGLTF } from "@react-three/drei";
 import { useMemo } from "react";
-import { MeshBasicMaterial, Quaternion, Vector3, type Mesh } from "three";
+import { type Mesh, MeshBasicMaterial, Quaternion, Vector3 } from "three";
 import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLightUniformsLib.js";
 import { screenTexture } from "./laptopScreen";
 

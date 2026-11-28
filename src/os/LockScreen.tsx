@@ -1,6 +1,6 @@
 import { useDrag } from "@use-gesture/react";
-import { useRef } from "react";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
+import { useRef } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { haptic } from "../lib/haptics";
 import { fmtDate, fmtTime, screenScale, useNow } from "../lib/util";
@@ -10,7 +10,7 @@ import { NowPlaying, Shortcuts } from "./LockControls";
 import s from "./LockScreen.module.css";
 import { LockWidgets } from "./LockWidgets";
 import { NotifStack } from "./NotifStack";
-import { useOS, type AppId } from "./store";
+import { type AppId, useOS } from "./store";
 import { wallpaperOf } from "./wallpapers";
 
 const FACE_ID_MS = { scan: 650, ok: 400 };

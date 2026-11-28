@@ -36,6 +36,7 @@ function Studio() {
 }
 
 export default function Scene() {
+  // biome-ignore lint/style/noNonNullAssertion: drei portals and Controls want a non-null RefObject; the div mounts before they read it.
   const stage = useRef<HTMLDivElement>(null!);
   // Contact shadows are baked once (frames={1}); re-bake them each time a batch of models (room, phone) arrives.
   const [bakes, setBakes] = useState(0);
@@ -64,7 +65,16 @@ export default function Scene() {
         <Mount>
           <Phone screen={<Shell />} portal={stage} onLoad={onReveal} />
         </Mount>
-        <ContactShadows key={bakes} position={[0, 0.01, -14]} opacity={0.6} scale={[130, 64]} resolution={1024} blur={2} far={20} frames={1} />
+        <ContactShadows
+          key={bakes}
+          position={[0, 0.01, -14]}
+          opacity={0.6}
+          scale={[130, 64]}
+          resolution={1024}
+          blur={2}
+          far={20}
+          frames={1}
+        />
         <Controls stage={stage} />
       </Canvas>
       <p className={s.hint}>Sürükle: döndür · Çift tık: ekrana odaklan · F: düz mod · L: kilit · +/−: ses · M: eylem · K: kamera</p>

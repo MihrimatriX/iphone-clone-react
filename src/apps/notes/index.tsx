@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { haptic } from "../../lib/haptics";
 import { fmtAgo } from "../../lib/util";
-import { useOS, type Note } from "../../os/store";
+import { type Note, useOS } from "../../os/store";
 import { AppFrame } from "../../ui/AppFrame";
 import { Glass } from "../../ui/Glass";
 import { Icon } from "../../ui/icons";
@@ -61,9 +61,7 @@ export default function Notes() {
     setOpen(note.id);
   };
   const q = query.toLocaleLowerCase("tr-TR");
-  const shown = [...notes]
-    .filter(n => n.text.toLocaleLowerCase("tr-TR").includes(q))
-    .sort((a, b) => b.updated - a.updated);
+  const shown = [...notes].filter(n => n.text.toLocaleLowerCase("tr-TR").includes(q)).sort((a, b) => b.updated - a.updated);
 
   return (
     <AppFrame

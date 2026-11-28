@@ -46,7 +46,11 @@ export function posterTexture(): CanvasTexture {
   const texture = paint(w, h, ctx => {
     ctx.fillStyle = "#0d0c12";
     ctx.fillRect(0, 0, w, h);
-    for (const [x, y, r, color] of [[0.62, 0.34, 0.5, "#7b3fe4"], [0.3, 0.48, 0.42, "#e0457b"], [0.7, 0.58, 0.36, "#1fb5b5"]] as const) {
+    for (const [x, y, r, color] of [
+      [0.62, 0.34, 0.5, "#7b3fe4"],
+      [0.3, 0.48, 0.42, "#e0457b"],
+      [0.7, 0.58, 0.36, "#1fb5b5"],
+    ] as const) {
       const g = ctx.createRadialGradient(x * w, y * h, 0, x * w, y * h, r * w);
       g.addColorStop(0, color);
       g.addColorStop(1, "rgba(13,12,18,0)");
@@ -57,7 +61,9 @@ export function posterTexture(): CanvasTexture {
     ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = "#f2eee8";
     ctx.font = "300 64px 'Segoe UI', Inter, system-ui, sans-serif";
-    ["Geceler uzun,", "fikirler parlak."].forEach((line, i) => ctx.fillText(line, 56, h - 170 + i * 76));
+    ["Geceler uzun,", "fikirler parlak."].forEach((line, i) => {
+      ctx.fillText(line, 56, h - 170 + i * 76);
+    });
     ctx.font = "600 22px 'Segoe UI', Inter, system-ui, sans-serif";
     ctx.fillStyle = "rgba(242,238,232,0.55)";
     ctx.fillText("AFU · 2026", 58, 84);

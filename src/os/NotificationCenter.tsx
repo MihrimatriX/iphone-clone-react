@@ -1,6 +1,6 @@
 import { useDrag } from "@use-gesture/react";
-import { useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { useRef } from "react";
 import { haptic } from "../lib/haptics";
 import { fmtDate, fmtTime, screenScale, useNow } from "../lib/util";
 import { Glass } from "../ui/Glass";
@@ -8,7 +8,7 @@ import { spring } from "../ui/motion";
 import { SWIPE } from "./gestures";
 import { dismissNotif, NotifCard, Swipeable } from "./NotifCard";
 import s from "./NotificationCenter.module.css";
-import { useOS, type Notif } from "./store";
+import { type Notif, useOS } from "./store";
 
 const close = () => useOS.setState({ overlay: null });
 

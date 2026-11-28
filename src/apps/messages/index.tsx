@@ -21,7 +21,12 @@ function NewMessage({ open, onClose }: { open: boolean; onClose: () => void }) {
         {sorted.map(c => (
           <Row
             key={c.id}
-            label={<span className={s.person}><Avatar name={c.name} size={32} />{c.name}</span>}
+            label={
+              <span className={s.person}>
+                <Avatar name={c.name} size={32} />
+                {c.name}
+              </span>
+            }
             onClick={() => {
               onClose();
               openConversation(c.name);

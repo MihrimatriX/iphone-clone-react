@@ -30,6 +30,7 @@ export function AppIcon({ icon, accent, tint = "#fff", size = 62, Face, badge = 
       {Face ? <Face size={size} /> : <Icon name={icon} size={size * 0.56} />}
       {badge > 0 && (
         <span
+          role="img"
           aria-label={`${badge} bildirim`}
           style={{
             position: "absolute",

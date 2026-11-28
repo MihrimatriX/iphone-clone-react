@@ -14,8 +14,24 @@ export type Contact = { id: string; name: string; phone: string; fav: boolean };
 export type CalEvent = { id: string; date: string; time: string; title: string };
 export type ReminderList = "kisisel" | "is" | "alisveris";
 export type Reminder = { id: string; text: string; done: boolean; list: ReminderList; due: string | null };
+export type Mailbox = "inbox" | "sent" | "trash";
+export type Mail = {
+  id: string;
+  box: Mailbox;
+  from: string;
+  to: string;
+  subject: string;
+  body: string;
+  at: number;
+  read: boolean;
+  flagged: boolean;
+};
+/** A contactless payment made from Wallet; shown with the card's own history. */
+export type Payment = { id: string; card: string; merchant: string; amount: number; at: number };
 export type Weather = {
   place: string;
+  /** When it was fetched; older saves lack it. */
+  at?: number;
   temp: number;
   code: number;
   isDay: boolean;

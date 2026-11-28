@@ -5,7 +5,9 @@ export function Chips({ tech }: { tech: string[] }) {
   return (
     <span className={s.chips}>
       {tech.map(t => (
-        <span key={t} className={s.chip}>{t}</span>
+        <span key={t} className={s.chip}>
+          {t}
+        </span>
       ))}
     </span>
   );

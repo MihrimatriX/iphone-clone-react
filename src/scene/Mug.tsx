@@ -10,10 +10,21 @@ import { cremaTexture, glazeTexture } from "./surfaces";
  * turns the mug inside out (outer wall culled, inner wall seen from behind — it read as glass).
  */
 const PROFILE: [number, number][] = [
-  [0, 0.18], [2.52, 0.14], [2.62, 0], [3.12, 0],
-  [3.34, 0.08], [3.58, 0.38], [3.72, 1.0], [4.0, 9.2],
-  [3.96, 9.42], [3.83, 9.52], [3.7, 9.47], [3.62, 9.3],
-  [3.35, 1.1], [3.0, 0.75], [0, 0.75],
+  [0, 0.18],
+  [2.52, 0.14],
+  [2.62, 0],
+  [3.12, 0],
+  [3.34, 0.08],
+  [3.58, 0.38],
+  [3.72, 1.0],
+  [4.0, 9.2],
+  [3.96, 9.42],
+  [3.83, 9.52],
+  [3.7, 9.47],
+  [3.62, 9.3],
+  [3.35, 1.1],
+  [3.0, 0.75],
+  [0, 0.75],
 ];
 const COFFEE = { y: 8, r: 3.58 };
 /**
@@ -26,10 +37,12 @@ function resample(points: [number, number][], count: number): Vector2[] {
   const lengths = pts.map((p, i) => (i === 0 ? 0 : p.distanceTo(pts[i - 1] ?? p)));
   const total = lengths.reduce((a, b) => a + b, 0);
   const out: Vector2[] = [];
+  const first = pts[0];
+  if (!first) return out;
   for (let k = 0, i = 1, walked = 0; k < count; k++) {
     const target = (k / (count - 1)) * total;
     while (i < pts.length - 1 && walked + (lengths[i] ?? 0) < target) walked += lengths[i++] ?? 0;
-    const [a, b] = [pts[i - 1] ?? pts[0]!, pts[i] ?? pts[0]!];
+    const [a, b] = [pts[i - 1] ?? first, pts[i] ?? first];
     out.push(a.clone().lerp(b, Math.min(1, (target - walked) / (lengths[i] || 1))));
   }
   return out;

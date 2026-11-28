@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { activeOp, clearLabel, display, initial, press, type CalcState, type Key } from "./logic";
+import { activeOp, type CalcState, clearLabel, display, initial, type Key, press } from "./logic";
 
 /** Presses keys from a string; "c" = clear, "n" = ±, "b" = backspace, "*" and "/" = × and ÷. */
 function run(keys: string, from: CalcState = initial): CalcState {

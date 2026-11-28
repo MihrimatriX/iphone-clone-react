@@ -56,7 +56,9 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 .outside {
   opacity: 0.3;

@@ -1,5 +1,5 @@
 import { addDays, isoDate } from "../lib/util";
-import type { Alarm, CalEvent, CallLog, Contact, Note, Notif, Reminder, Thread } from "./types";
+import type { Alarm, CalEvent, CallLog, Contact, Mail, Note, Notif, Reminder, Thread } from "./types";
 
 const min = 60_000;
 const now = Date.now();
@@ -68,4 +68,49 @@ export const seedReminders: Reminder[] = [
   { id: "r3", text: "Süt", done: false, list: "alisveris", due: null },
   { id: "r4", text: "Kahve çekirdeği", done: false, list: "alisveris", due: null },
   { id: "r5", text: "Spor salonu üyeliğini yenile", done: true, list: "kisisel", due: null },
+];
+
+const mail = (id: string, from: string, subject: string, body: string, minutesAgo: number, read = false): Mail => ({
+  id,
+  box: "inbox",
+  from,
+  to: "ben",
+  subject,
+  body,
+  at: now - minutesAgo * min,
+  read,
+  flagged: false,
+});
+
+export const seedMails: Mail[] = [
+  mail(
+    "m1",
+    "Elif",
+    "Cumartesi kahvaltısı",
+    "Selam!\n\nCumartesi sabah 10 gibi Moda'da kahvaltıya ne dersin? Kerem de gelecek.\n\nSevgiler,\nElif",
+    25,
+  ),
+  mail(
+    "m2",
+    "GitHub",
+    "[iphone-clone-react] CI başarılı",
+    "Tüm kontroller geçti: typecheck, lint, test ve build.\n\nBu e-postayı bir depoyu izlediğiniz için aldınız.",
+    95,
+  ),
+  mail(
+    "m3",
+    "Kerem",
+    "Sunum dosyası",
+    "Dünkü toplantının sunumunu ekledim, perşembeye kadar bir göz atabilir misin?\n\nKerem",
+    60 * 26,
+    true,
+  ),
+  mail(
+    "m4",
+    "Kütüphane",
+    "İade hatırlatması",
+    'Merhaba,\n\nÖdünç aldığınız "Clean Architecture" kitabının iade tarihi 3 gün sonra doluyor.\n\nİyi okumalar.',
+    60 * 50,
+    true,
+  ),
 ];

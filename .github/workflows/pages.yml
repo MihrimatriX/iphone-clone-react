@@ -24,6 +24,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
+      # The same gate as CI, so a red main never reaches Pages.
+      - run: bun run check
       - run: bun run build
       - uses: actions/upload-pages-artifact@v3
         with:

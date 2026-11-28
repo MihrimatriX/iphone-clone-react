@@ -5,9 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "bun --hot src/index.ts",
-    "build": "bun build ./src/index.html --outdir=dist --splitting --production --sourcemap=linked && bun -e \"const fs = require('node:fs/promises'); await fs.rm('dist/assets', { recursive: true, force: true }); await fs.cp('public/assets', 'dist/assets', { recursive: true })\"",
+    "build": "rm -rf dist && bun build ./src/index.html --outdir=dist --splitting --production --sourcemap=linked && bun -e \"const fs = require('node:fs/promises'); await fs.rm('dist/assets', { recursive: true, force: true }); await fs.cp('public/assets', 'dist/assets', { recursive: true })\"",
     "start": "NODE_ENV=production bun src/index.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "bun test",
+    "compress": "bun scripts/compress.ts dist",
+    "check": "tsc --noEmit && biome ci . && bun test"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -21,6 +26,7 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
     "@types/bun": "latest",
     "@types/react": "^19",
     "@types/react-dom": "^19",
