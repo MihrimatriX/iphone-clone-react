@@ -255,6 +255,28 @@
 .message {
   position: relative;
   margin: 200px 40px 0;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
   text-align: center;
+  color: #fff;
+}
+.message p {
+  margin: 0;
+}
+.retry {
+  padding: 10px 22px;
+  font-weight: 600;
+  color: #fff;
+}
+.stale {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto 4px;
+  padding: 6px 12px;
+  font-size: 13px;
   color: #fff;
 }

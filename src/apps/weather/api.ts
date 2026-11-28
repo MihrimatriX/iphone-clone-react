@@ -44,6 +44,7 @@ export async function loadWeather(lat: number, lon: number, place: string): Prom
   );
   const weather: Weather = {
     place,
+    at: Date.now(),
     temp: Math.round(data.current.temperature_2m),
     code: data.current.weather_code,
     isDay: data.current.is_day === 1,

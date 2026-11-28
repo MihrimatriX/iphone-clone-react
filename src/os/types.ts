@@ -16,6 +16,8 @@ export type ReminderList = "kisisel" | "is" | "alisveris";
 export type Reminder = { id: string; text: string; done: boolean; list: ReminderList; due: string | null };
 export type Weather = {
   place: string;
+  /** When it was fetched; older saves lack it. */
+  at?: number;
   temp: number;
   code: number;
   isDay: boolean;

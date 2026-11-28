@@ -35,7 +35,12 @@ function useShortcuts() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const typing = e.target instanceof HTMLElement && e.target.closest("input, textarea, [contenteditable]");
-      if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      // Letters belong to the field being typed in; Escape leaves the field, and a second Escape goes on as usual.
+      if (typing) {
+        if (e.key === "Escape" && e.target instanceof HTMLElement) e.target.blur();
+        return;
+      }
       SHORTCUTS[e.key.length === 1 ? e.key.toLowerCase() : e.key]?.();
     };
     addEventListener("keydown", onKey);
