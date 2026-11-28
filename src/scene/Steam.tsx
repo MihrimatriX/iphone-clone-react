@@ -1,7 +1,8 @@
 import { Billboard } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo } from "react";
-import { DoubleSide, PlaneGeometry, ShaderMaterial } from "three";
+import { useEffect, useMemo, useRef } from "react";
+import { DoubleSide, Frustum, Matrix4, type Mesh, PlaneGeometry, ShaderMaterial } from "three";
+import { useOS } from "../os/store";
 import { noiseTexture } from "./textures";
 
 /** Steam column above the cup (cm) and how often it asks for a frame; the scene is otherwise frameloop="demand". */
@@ -41,9 +42,20 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-/** Wisps of steam rising from hot coffee: a camera-facing noise shader, ticking at 30 fps. */
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const frustum = new Frustum();
+const viewProjection = new Matrix4();
+
+/**
+ * Wisps of steam rising from hot coffee: a camera-facing noise shader, ticking at 30 fps.
+ * It is the only thing that redraws the scene on its own, so it holds still (and lets the GPU idle) while it
+ * is off screen, while the tab is hidden, in Low Power Mode, and when the user prefers reduced motion.
+ */
 export function Steam({ y }: { y: number }) {
   const invalidate = useThree(s => s.invalidate);
+  const mesh = useRef<Mesh>(null);
+  const inView = useRef(true);
+  const lowPower = useOS(s => s.lowPower);
   const { geometry, material } = useMemo(() => {
     const geometry = new PlaneGeometry(STEAM.w, STEAM.h, 16, 64).translate(0, STEAM.h / 2, 0);
     const material = new ShaderMaterial({
@@ -58,16 +70,23 @@ export function Steam({ y }: { y: number }) {
   }, []);
 
   useEffect(() => {
-    const id = setInterval(() => invalidate(), 1000 / STEAM.fps);
+    if (lowPower || reducedMotion.matches) return;
+    const id = setInterval(() => {
+      if (inView.current && !document.hidden) invalidate();
+    }, 1000 / STEAM.fps);
     return () => clearInterval(id);
-  }, [invalidate]);
-  useFrame(({ clock }) => {
+  }, [invalidate, lowPower]);
+  // Any frame (orbiting, zooming) re-checks visibility, so the steam wakes up as soon as the mug is back in view.
+  useFrame(({ clock, camera }) => {
     if (material.uniforms.uTime) material.uniforms.uTime.value = clock.elapsedTime;
+    if (!mesh.current) return;
+    frustum.setFromProjectionMatrix(viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    inView.current = frustum.intersectsObject(mesh.current);
   });
 
   return (
     <Billboard position-y={y} lockX lockZ>
-      <mesh geometry={geometry} material={material} raycast={() => null} />
+      <mesh ref={mesh} geometry={geometry} material={material} raycast={() => null} />
     </Billboard>
   );
 }

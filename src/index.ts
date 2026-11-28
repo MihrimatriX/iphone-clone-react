@@ -1,6 +1,7 @@
 import { resolve, sep } from "node:path";
 import { serve } from "bun";
 import index from "./index.html";
+import { staticHandler } from "./server/static";
 
 // Safari app asks here whether a URL may be shown in an iframe; the browser cannot tell us.
 async function frameCheck(req: Request): Promise<Response> {
@@ -30,14 +31,19 @@ async function asset(req: Request): Promise<Response> {
     : new Response(null, { status: 404 });
 }
 
+const production = process.env.NODE_ENV === "production";
+/** `bun run build` output (code-split, precompressed in Docker). Without it, Bun bundles index.html on the fly. */
+const CLIENT = resolve(import.meta.dir, "../dist");
+const prebuilt = production && (await Bun.file(resolve(CLIENT, "index.html")).exists());
+
 const server = serve({
   routes: {
-    "/*": index,
+    "/*": prebuilt ? staticHandler(CLIENT) : index,
     "/assets/*": asset,
     "/api/frame-check": frameCheck,
   },
   // Client HMR is off: Bun 1.4.2's HMR transform drops `*.module.css` imports (ReferenceError at runtime).
-  development: process.env.NODE_ENV !== "production" && { hmr: false, console: true },
+  development: !production && { hmr: false, console: true },
 });
 
-console.log(`iPhone clone: ${server.url}`);
+console.log(`iPhone clone: ${server.url}${prebuilt ? ` (serving ${CLIENT})` : ""}`);
