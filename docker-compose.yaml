@@ -1,6 +1,13 @@
 services:
-  app:
+  iphone-clone:
     build: .
+    container_name: iphone-clone
     ports:
       - "3000:3000"
+    networks:
+      - proxy-network
     restart: unless-stopped
+
+networks:
+  proxy-network:
+    external: true

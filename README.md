@@ -26,7 +26,7 @@ bun dev
 
 Sonra `http://localhost:3000` adresini aç.
 
-Docker ile: `docker compose up -d --build` (kod bölünmüş, brotli/gzip ile önceden sıkıştırılmış derlemeyi sunar)
+Docker ile: `docker compose up -d --build` (`proxy-network` harici ağında, kod bölünmüş ve brotli/gzip ile önceden sıkıştırılmış derlemeyi sunar; ağ yoksa önce `docker network create proxy-network` çalıştırın)
 
 ### Geliştirme
 
@@ -61,7 +61,7 @@ bun dev
 
 Then open `http://localhost:3000`.
 
-With Docker: `docker compose up -d --build` (serves the code-split build, precompressed with brotli/gzip)
+With Docker: `docker compose up -d --build` (runs on the external `proxy-network` network and serves the code-split build, precompressed with brotli/gzip; run `docker network create proxy-network` first if it does not exist)
 
 ### Development
 
