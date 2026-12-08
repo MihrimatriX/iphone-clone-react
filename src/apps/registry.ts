@@ -132,13 +132,6 @@ export const apps: AppDef[] = [
   },
   { id: "safari", name: "Safari", icon: "compass", accent: "linear-gradient(#4fd0ff, #1673f0)", Component: lazy(() => import("./safari")) },
   {
-    id: "projects",
-    name: "Projelerim",
-    icon: "briefcase",
-    accent: "linear-gradient(#7b5cff, #3a1fa8)",
-    Component: lazy(() => import("./projects")),
-  },
-  {
     id: "appstore",
     name: "App Store",
     icon: "appStore",

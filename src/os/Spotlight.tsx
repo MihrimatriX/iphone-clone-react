@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { type ReactNode, useState } from "react";
-import { projects } from "../apps/projects/data";
+import { storeApps } from "../apps/appstore/catalog";
 import { apps, iconProps } from "../apps/registry";
 import { AppIcon } from "../ui/AppIcon";
 import { Avatar } from "../ui/Avatar";
@@ -15,7 +15,7 @@ const close = () => useOS.setState({ overlay: null });
 type Hit = { id: string; label: string; leading: ReactNode; open: () => void };
 
 /** Deep link: set the id the app opens on, then launch it. */
-const openIn = (app: string, patch: { noteId?: string; contactId?: string; projectId?: string }) => () => {
+const openIn = (app: string, patch: { noteId?: string; contactId?: string; storeAppId?: string }) => () => {
   useOS.setState(patch);
   useOS.getState().launch(app);
 };
@@ -38,7 +38,7 @@ function Results({ title, hits }: { title: string; hits: Hit[] }) {
   );
 }
 
-/** Pull-down search over apps, contacts, notes and projects. */
+/** Pull-down search over apps, contacts, notes and App Store entries. */
 export function Spotlight() {
   const notes = useOS(st => st.notes);
   const contacts = useOS(st => st.contacts);
@@ -57,11 +57,11 @@ export function Spotlight() {
     leading: <Icon name="note" size={18} />,
     open: openIn("notes", { noteId: n.id }),
   }));
-  const projectHits: Hit[] = (q ? projects.filter(p => normalize(p.name).includes(q)) : []).slice(0, 4).map(p => ({
-    id: p.id,
-    label: p.name,
-    leading: <AppIcon icon={p.icon} accent={p.accent} size={28} />,
-    open: openIn("projects", { projectId: p.id }),
+  const storeHits: Hit[] = (q ? storeApps.filter(app => normalize(app.name).includes(q)) : []).slice(0, 4).map(app => ({
+    id: app.id,
+    label: app.name,
+    leading: <AppIcon icon={app.icon} accent={app.accent} size={28} />,
+    open: openIn("appstore", { storeAppId: app.id }),
   }));
 
   return (
@@ -100,7 +100,7 @@ export function Spotlight() {
       </section>
       <Results title="Kişiler" hits={contactHits} />
       <Results title="Notlar" hits={noteHits} />
-      <Results title="Projeler" hits={projectHits} />
+      <Results title="App Store" hits={storeHits} />
     </motion.div>
   );
 }

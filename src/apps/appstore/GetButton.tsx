@@ -1,9 +1,8 @@
 import { motion } from "motion/react";
-import { type MouseEvent, useState } from "react";
+import { useState } from "react";
 import { haptic } from "../../lib/haptics";
-import { originOf } from "../../lib/util";
 import { useOS } from "../../os/store";
-import { openProject } from "../projects/open";
+import { storeAppById } from "./catalog";
 import s from "./GetButton.module.css";
 
 const DOWNLOAD_S = 1.2;
@@ -13,8 +12,8 @@ const install = (id: string) => useOS.setState(st => ({ installed: st.installed.
 
 export const uninstall = (id: string) => useOS.setState(st => ({ installed: st.installed.filter(i => i !== id) }));
 
-/** App Store pill: AL → progress ring (fake download) → AÇ, which deep links into Projelerim. */
-export function GetButton({ id }: { id: string }) {
+/** App Store pill: AL → progress ring (fake download) → AÇ. */
+export function GetButton({ id, onOpen }: { id: string; onOpen?: () => void }) {
   const installed = useOS(st => st.installed.includes(id));
   const [loading, setLoading] = useState(false);
   const finish = () => {
@@ -50,10 +49,18 @@ export function GetButton({ id }: { id: string }) {
     );
   }
 
-  const press = (e: MouseEvent<HTMLButtonElement>) => {
+  const press = () => {
     haptic("light");
-    if (installed) openProject(id, originOf(e.currentTarget));
-    else setLoading(true);
+    if (!installed) {
+      setLoading(true);
+      return;
+    }
+    if (onOpen) {
+      onOpen();
+      return;
+    }
+    const app = storeAppById(id);
+    if (app) useOS.getState().showToast(app.icon, `${app.name} örnek bir uygulama`);
   };
   return (
     <button className={s.get} onClick={press} aria-label={installed ? "Aç" : "Al"}>

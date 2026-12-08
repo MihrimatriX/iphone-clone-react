@@ -6,7 +6,7 @@ import { Avatar } from "../../ui/Avatar";
 import { Row, Section } from "../../ui/List";
 import s from "./Settings.module.css";
 
-export const PROFILE = { name: "AFU", sub: "Hesap, iCloud, medya ve satın alımlar" };
+export const PROFILE = { name: "iPhone Kullanıcısı", sub: "Hesap, iCloud, medya ve satın alımlar" };
 
 export function Wallpapers({ onBack }: { onBack: () => void }) {
   const current = useOS(st => st.wallpaper);

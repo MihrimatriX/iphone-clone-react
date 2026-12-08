@@ -15,7 +15,7 @@
 
 ## Türkçe
 
-Tarayıcıda çalışan bir iPhone. Three.js ile çizilmiş bir masanın üstünde iPhone 15 Pro Max duruyor; ekranında React ile yazılmış, iOS 26 "Liquid Glass" görünümlü bir arayüz ve 19 çalışan uygulama var (Haritalar, Mail ve Cüzdan dahil).
+Tarayıcıda çalışan bir iPhone. Three.js ile çizilmiş bir masanın üstünde iPhone 15 Pro Max duruyor; ekranında React ile yazılmış, iOS 26 "Liquid Glass" görünümlü bir arayüz ve 18 çalışan uygulama var (Haritalar, Mail ve Cüzdan dahil).
 
 ### Çalıştır
 
@@ -50,7 +50,7 @@ Harita karoları ve yer araması: © [OpenStreetMap](https://www.openstreetmap.o
 
 ## English
 
-An iPhone that runs in your browser. An iPhone 15 Pro Max sits on a desk rendered with Three.js; its screen is a React UI in the iOS 26 "Liquid Glass" style with 19 working apps (including Maps, Mail and Wallet).
+An iPhone that runs in your browser. An iPhone 15 Pro Max sits on a desk rendered with Three.js; its screen is a React UI in the iOS 26 "Liquid Glass" style with 18 working apps (including Maps, Mail and Wallet).
 
 ### Run
 

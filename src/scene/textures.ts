@@ -64,9 +64,6 @@ export function posterTexture(): CanvasTexture {
     ["Geceler uzun,", "fikirler parlak."].forEach((line, i) => {
       ctx.fillText(line, 56, h - 170 + i * 76);
     });
-    ctx.font = "600 22px 'Segoe UI', Inter, system-ui, sans-serif";
-    ctx.fillStyle = "rgba(242,238,232,0.55)";
-    ctx.fillText("AFU · 2026", 58, 84);
   });
   texture.flipY = false;
   return texture;
