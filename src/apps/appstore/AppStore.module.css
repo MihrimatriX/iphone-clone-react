@@ -124,3 +124,17 @@
   white-space: normal;
   font-size: var(--fs-sub);
 }
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  background: var(--fill);
+  color: var(--label-2);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  white-space: nowrap;
+}

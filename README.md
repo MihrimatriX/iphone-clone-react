@@ -15,7 +15,7 @@
 
 ## Türkçe
 
-Tarayıcıda çalışan bir iPhone. Three.js ile çizilmiş bir masanın üstünde iPhone 15 Pro Max duruyor; ekranında React ile yazılmış, iOS 26 "Liquid Glass" görünümlü bir arayüz ve 19 çalışan uygulama var (Haritalar, Mail ve Cüzdan dahil).
+Tarayıcıda çalışan bir iPhone. Three.js ile çizilmiş bir masanın üstünde iPhone 15 Pro Max duruyor; ekranında React ile yazılmış, iOS 26 "Liquid Glass" görünümlü bir arayüz ve 18 çalışan uygulama var (Haritalar, Mail ve Cüzdan dahil).
 
 ### Çalıştır
 
@@ -26,7 +26,7 @@ bun dev
 
 Sonra `http://localhost:3000` adresini aç.
 
-Docker ile: `docker compose up -d --build` (kod bölünmüş, brotli/gzip ile önceden sıkıştırılmış derlemeyi sunar)
+Docker ile: `docker compose up -d --build` (`proxy-network` harici ağında, kod bölünmüş ve brotli/gzip ile önceden sıkıştırılmış derlemeyi sunar; ağ yoksa önce `docker network create proxy-network` çalıştırın)
 
 ### Geliştirme
 
@@ -50,7 +50,7 @@ Harita karoları ve yer araması: © [OpenStreetMap](https://www.openstreetmap.o
 
 ## English
 
-An iPhone that runs in your browser. An iPhone 15 Pro Max sits on a desk rendered with Three.js; its screen is a React UI in the iOS 26 "Liquid Glass" style with 19 working apps (including Maps, Mail and Wallet).
+An iPhone that runs in your browser. An iPhone 15 Pro Max sits on a desk rendered with Three.js; its screen is a React UI in the iOS 26 "Liquid Glass" style with 18 working apps (including Maps, Mail and Wallet).
 
 ### Run
 
@@ -61,7 +61,7 @@ bun dev
 
 Then open `http://localhost:3000`.
 
-With Docker: `docker compose up -d --build` (serves the code-split build, precompressed with brotli/gzip)
+With Docker: `docker compose up -d --build` (runs on the external `proxy-network` network and serves the code-split build, precompressed with brotli/gzip; run `docker network create proxy-network` first if it does not exist)
 
 ### Development
 

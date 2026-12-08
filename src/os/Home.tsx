@@ -9,12 +9,12 @@ import { Icon } from "../ui/icons";
 import { spring } from "../ui/motion";
 import { pageAfterSwipe, SWIPE } from "./gestures";
 import s from "./Home.module.css";
-import { AppTile, type Folder, FolderOverlay, FolderTile, ProjectTile } from "./HomeTiles";
+import { AppTile, type Folder, FolderOverlay, FolderTile, StoreAppTile } from "./HomeTiles";
 import { useOS } from "./store";
 import { Widget, type WidgetKind } from "./Widgets";
 import { wallpaperOf } from "./wallpapers";
 
-type Cell = string | { widget: WidgetKind } | Folder | { project: string };
+type Cell = string | { widget: WidgetKind } | Folder | { storeApp: string };
 
 /**
  * iOS grid: 4 columns × 6 rows, a widget takes 2×2. Page 1 is full: three widgets, ten icons, the Araçlar
@@ -23,13 +23,13 @@ type Cell = string | { widget: WidgetKind } | Folder | { project: string };
 const PAGE_ONE: Cell[] = [
   { widget: "weather" },
   { widget: "calendar" },
-  ...["calendar", "photos", "camera", "weather", "notes", "reminders", "contacts", "settings", "appstore", "projects"],
+  ...["calendar", "photos", "camera", "weather", "notes", "reminders", "contacts", "settings", "appstore", "mail"],
   { widget: "clock" },
   { folder: "Araçlar", apps: ["calculator", "clock"] },
   "maps",
 ];
 /** Page 2 always starts with these; App Store installs follow them. */
-const PAGE_TWO_APPS = ["mail", "wallet"];
+const PAGE_TWO_APPS = ["wallet"];
 const DOCK = ["phone", "safari", "messages", "music"];
 const PAGE_W = 390;
 /** iOS zooms the home screen into the tapped icon while the app grows out of it. */
@@ -38,13 +38,12 @@ const APP_OPEN_ZOOM = 1.08;
 function renderCell(cell: Cell, openFolder: (f: Folder) => void) {
   if (typeof cell === "string") return <AppTile key={cell} id={cell} />;
   if ("widget" in cell) return <Widget key={`widget-${cell.widget}`} kind={cell.widget} />;
-  if ("project" in cell) return <ProjectTile key={`project-${cell.project}`} id={cell.project} />;
+  if ("storeApp" in cell) return <StoreAppTile key={`store-${cell.storeApp}`} id={cell.storeApp} />;
   return <FolderTile key={cell.folder} folder={cell} onOpen={() => openFolder(cell)} />;
 }
 
-/** Page 2: Mail and Wallet, then App Store installs. */
-// ponytail: page 2 holds 24 icons (7 projects exist); paginate when data outgrows it.
-const pagesWith = (installed: string[]): Cell[][] => [PAGE_ONE, [...PAGE_TWO_APPS, ...installed.map(project => ({ project }))]];
+/** Page 2: Wallet, then App Store installs. */
+const pagesWith = (installed: string[]): Cell[][] => [PAGE_ONE, [...PAGE_TWO_APPS, ...installed.map(storeApp => ({ storeApp }))]];
 
 export function Home() {
   const os = useOS(

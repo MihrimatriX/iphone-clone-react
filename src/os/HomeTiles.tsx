@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { type MouseEvent, type PointerEvent, useRef } from "react";
-import { projectById } from "../apps/projects/data";
-import { openProject } from "../apps/projects/open";
+import { storeAppById } from "../apps/appstore/catalog";
+import { openStoreApp } from "../apps/appstore/open";
 import { appById, iconProps } from "../apps/registry";
 import { haptic } from "../lib/haptics";
 import { cx, originOf } from "../lib/util";
@@ -63,21 +63,21 @@ export function AppTile({ id, label = true }: { id: string; label?: boolean }) {
   );
 }
 
-/** A project installed from App Store: opens Projelerim on that project. */
-export function ProjectTile({ id }: { id: string }) {
-  const project = projectById(id);
+/** An app installed from App Store: opens its product page in App Store. */
+export function StoreAppTile({ id }: { id: string }) {
+  const app = storeAppById(id);
   const jiggle = useOS(st => st.jiggle);
   const longPress = useLongPress(enterJiggle);
-  if (!project) return null;
+  if (!app) return null;
   const open = (e: MouseEvent<HTMLButtonElement>) => {
     if (jiggle) return;
     const icon = e.currentTarget.firstElementChild;
-    openProject(id, icon ? originOf(icon) : undefined);
+    openStoreApp(id, icon ? originOf(icon) : undefined);
   };
   return (
-    <button className={cx(s.tile, jiggle && s.jiggle)} onClick={open} aria-label={project.name} {...longPress}>
-      <AppIcon icon={project.icon} accent={project.accent} />
-      <span className={s.name}>{project.name}</span>
+    <button className={cx(s.tile, jiggle && s.jiggle)} onClick={open} aria-label={app.name} {...longPress}>
+      <AppIcon icon={app.icon} accent={app.accent} />
+      <span className={s.name}>{app.name}</span>
     </button>
   );
 }

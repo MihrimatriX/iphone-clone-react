@@ -45,7 +45,7 @@ const data = {
   /** Maps: where the map was left, so it reopens there. */
   mapView: { lat: 41.0256, lon: 28.9741, zoom: 13 },
   weather: null as Weather | null,
-  /** Project ids "installed" from App Store; each gets a home screen icon. */
+  /** App ids "installed" from App Store; each gets a home screen icon. */
   installed: [] as string[],
 };
 
@@ -68,11 +68,11 @@ const system = {
   timer: { endsAt: null as number | null, left: 0, total: 0 },
   stopwatch: { start: null as number | null, acc: 0, laps: [] as number[] },
   music: { track: 0, playing: false },
-  /** Deep links: which note / conversation / contact / project an app should open on. */
+  /** Deep links: which note / conversation / contact / App Store item an app should open on. */
   noteId: null as string | null,
   threadId: null as string | null,
   contactId: null as string | null,
-  projectId: null as string | null,
+  storeAppId: null as string | null,
   faceId: null as "scan" | "ok" | null,
 };
 

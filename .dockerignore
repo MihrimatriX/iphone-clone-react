@@ -2,5 +2,6 @@
 !package.json
 !bun.lock
 !public
+!scripts
 !src
 **/*.test.ts
