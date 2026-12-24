@@ -22,9 +22,18 @@ export function isoDate(d: Date): string {
 
 export const addDays = (d: Date, days: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + days);
 
-export const fmtTime = (t: number | Date) => new Date(t).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+export const fmtTime = (t: number | Date) =>
+  new Date(t).toLocaleTimeString("tr-TR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 
-export const fmtDate = (t: number | Date) => new Date(t).toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
+export const fmtDate = (t: number | Date) =>
+  new Date(t).toLocaleDateString("tr-TR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
 
 /** 75_000 -> "1:15", with hundredths when asked (stopwatch). */
 export function fmtDuration(ms: number, hundredths = false): string {
@@ -43,7 +52,10 @@ export function fmtAgo(t: number, now = Date.now()): string {
   if (min < 1) return "şimdi";
   if (min < 60) return `${min} dk önce`;
   if (min < 1440) return `${Math.round(min / 60)} sa önce`;
-  return new Date(t).toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
+  return new Date(t).toLocaleDateString("tr-TR", {
+    day: "numeric",
+    month: "short",
+  });
 }
 
 /** Logical-px per screen-px ratio of the phone screen, which may be scaled or in 3D. */
@@ -58,7 +70,10 @@ export function originOf(el: Element): { x: number; y: number } {
   const rect = el.getBoundingClientRect();
   if (!screen) return { x: 195, y: 422 };
   const k = screen.width / 390;
-  return { x: (rect.left + rect.width / 2 - screen.left) / k, y: (rect.top + rect.height / 2 - screen.top) / k };
+  return {
+    x: (rect.left + rect.width / 2 - screen.left) / k,
+    y: (rect.top + rect.height / 2 - screen.top) / k,
+  };
 }
 
 /** An array type that is known to hold at least one item, so `list[0]` is never undefined. */

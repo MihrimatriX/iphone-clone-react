@@ -23,7 +23,9 @@ const DISPLAY = { centre: new Vector3(0, 11.75, -16.96), w: 34.4, h: 22.25, norm
 /** The open screen washes the desk in a soft, cool rectangle of light. */
 const SCREEN_LIGHT = { intensity: 1.2, color: "#a9bbff" };
 
-/** Open laptop behind the phone, showing an editor; its screen is a real area light. */
+const PLACE = { position: [26, LIFT, -20], "rotation-y": -0.25, scale: SCALE } as const;
+
+/** Open laptop behind the phone, showing an editor. */
 export function Laptop() {
   const { scene } = useGLTF(MODEL, DRACO);
   const object = useMemo(() => {
@@ -39,12 +41,15 @@ export function Laptop() {
     });
     return copy;
   }, [scene]);
+  return <primitive object={object} {...PLACE} />;
+}
+
+/** The light the open laptop's screen throws on the desk. */
+export function LaptopGlow() {
   // Lights face their −Z; turn that onto the display's normal.
   const facing = useMemo(() => new Quaternion().setFromUnitVectors(new Vector3(0, 0, -1), DISPLAY.normal), []);
-
   return (
-    <group position={[26, LIFT, -20]} rotation-y={-0.25} scale={SCALE}>
-      <primitive object={object} />
+    <group {...PLACE}>
       <rectAreaLight
         args={[SCREEN_LIGHT.color, SCREEN_LIGHT.intensity, DISPLAY.w, DISPLAY.h]}
         position={DISPLAY.centre.clone().addScaledVector(DISPLAY.normal, 0.2)}

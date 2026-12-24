@@ -21,7 +21,10 @@ export const REDUCED_MOTION_SHAKE = 0.25;
 
 export function hapticSpec(kind: HapticKind, reducedMotion: boolean) {
   const { pattern, shake } = HAPTICS[kind];
-  return { pattern, shake: reducedMotion ? shake * REDUCED_MOTION_SHAKE : shake };
+  return {
+    pattern,
+    shake: reducedMotion ? shake * REDUCED_MOTION_SHAKE : shake,
+  };
 }
 
 let iosSwitch: HTMLLabelElement | null | undefined;

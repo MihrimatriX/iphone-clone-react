@@ -48,8 +48,8 @@ function resample(points: [number, number][], count: number): Vector2[] {
   return out;
 }
 
-/** Glossy glaze: a clear coat over the speckled body, with stronger reflections than the dim room alone gives. */
-const GLAZE = { roughness: 0.45, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 2.2 };
+/** Satin glaze: a soft clear coat over the speckled body. */
+const GLAZE = { roughness: 0.55, clearcoat: 0.6, clearcoatRoughness: 0.22 };
 
 /** Stoneware mug of black coffee with crema, a looped handle, and steam rising off it. */
 export function Mug() {
@@ -77,7 +77,7 @@ export function Mug() {
       </mesh>
       <mesh position-y={COFFEE.y} rotation-x={-Math.PI / 2}>
         <circleGeometry args={[COFFEE.r, 64]} />
-        <meshPhysicalMaterial map={crema} roughness={0.35} clearcoat={0.8} clearcoatRoughness={0.1} />
+        <meshPhysicalMaterial map={crema} roughness={0.4} specularIntensity={0.35} />
       </mesh>
       <Steam y={COFFEE.y} />
     </group>

@@ -6,6 +6,20 @@
   -webkit-user-select: none;
 }
 
+/* The stage fades up from black once the phone is ready to be seen. */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: #050505;
+  pointer-events: none;
+  transition: opacity 0.9s ease-out;
+}
+.stage[data-ready]::after {
+  opacity: 0;
+}
+
 .hint {
   position: absolute;
   z-index: 20;

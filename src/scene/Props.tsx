@@ -7,14 +7,14 @@ const BOOK = { w: 15, d: 21, cover: 0.24, pages: 0.72 };
 const TOP = BOOK.cover + BOOK.pages;
 const HEIGHT = TOP + BOOK.cover;
 const BAND_X = BOOK.w / 2 - 2;
-const STEEL = { color: "#c4c4c8", metalness: 1, roughness: 0.22, envMapIntensity: 2 };
+const STEEL = { color: "#c4c4c8", metalness: 1, roughness: 0.22 };
 
 /** Pebbled leather: the grain darkens the colour a touch and raises a fine bump; sheen gives the soft rim light. */
 function useLeather() {
   return useMemo(() => {
     const grain = leatherTexture();
     grain.repeat.set(4, 4);
-    return { map: grain, bumpMap: grain, bumpScale: 1.5, color: "#33503f", roughness: 0.62, sheen: 0.4, sheenColor: "#9fb8a8" };
+    return { map: grain, bumpMap: grain, bumpScale: 1.5, color: "#26402f", roughness: 0.62, sheen: 0.4, sheenColor: "#9fb8a8" };
   }, []);
 }
 

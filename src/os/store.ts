@@ -25,6 +25,8 @@ const settings = {
   cellular: true,
   /** Low Power Mode (Control Center / Settings > Pil). */
   lowPower: false,
+  /** Always-On Display: a dimmed lock screen while the phone sleeps. */
+  alwaysOn: true,
   rotationLock: false,
   actionButton: "silent" as "silent" | "flashlight",
 };

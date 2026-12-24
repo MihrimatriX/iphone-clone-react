@@ -3,12 +3,12 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { type RefObject, useEffect, useRef } from "react";
 import type { Vector3 } from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { SCREEN_CENTER, SCREEN_NORMAL } from "./Desk";
 import { PHONE, SCREEN, SCREEN_LAYER } from "./geometry";
+import { SCREEN_CENTER, SCREEN_NORMAL } from "./Stand";
 
-export const CAMERA = { fov: 30, homeMargin: 1.6, focusMargin: 1.12, homeLift: 0.08, homeDrop: 1.6 };
+export const CAMERA = { fov: 25, homeMargin: 1.6, focusMargin: 1.12, homeLift: 0.06, homeDrop: 1.6 };
 /** Azimuth stays under ~80°: any wider and, zoomed out, the camera ends up behind the wall. */
-const ORBIT = { minDistance: 12, maxDistance: 95, minPolar: 0.6, maxPolar: 1.55, azimuth: 1.4 };
+const ORBIT = { minDistance: 12, maxDistance: 105, minPolar: 0.6, maxPolar: 1.55, azimuth: 1.4 };
 /** Extra room around the phone in the home shot so the stand and desk show. */
 const STAND_ROOM = { w: 5, h: 4 };
 

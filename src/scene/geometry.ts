@@ -5,6 +5,9 @@ export const PHONE = { w: 7.57, h: 15.85, d: 0.826 };
 export const SCREEN = { w: 7.128, h: (7.128 * 844) / 390, radius: (55 * 7.128) / 390 };
 export const PX = SCREEN.w / 390;
 
+/** Natural titanium: the finish of the band and of the Camera Control drawn into it. */
+export const TITANIUM = { color: "#9c948a", metalness: 1, roughness: 0.4 };
+
 /** Rounded rectangle outline centred on the origin, for <shapeGeometry args={[shape, segments]} />. */
 export function roundedRect(w: number, h: number, r: number): Shape {
   const s = new Shape();
@@ -20,15 +23,6 @@ export function roundedRect(w: number, h: number, r: number): Shape {
   s.lineTo(x, y + r);
   s.quadraticCurveTo(x, y, x + r, y);
   return s;
-}
-
-/** RoundedBox caps its radius at depth/2; stretching depth then scaling z back gives a big corner with a tight edge. */
-export function roundedSlab(w: number, h: number, depth: number, corner: number, edge: number) {
-  return {
-    args: [w, h, (depth * corner) / edge] as [number, number, number],
-    radius: corner,
-    scale: [1, 1, edge / corner] as [number, number, number],
-  };
 }
 
 /** Class on the screen's DOM wrapper, so stage-level handlers can tell a tap on the screen from one on the scene. */

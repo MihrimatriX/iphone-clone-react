@@ -8,7 +8,10 @@ import s from "./GetButton.module.css";
 const DOWNLOAD_S = 1.2;
 const RING_R = 14;
 
-const install = (id: string) => useOS.setState(st => ({ installed: st.installed.includes(id) ? st.installed : [...st.installed, id] }));
+const install = (id: string) =>
+  useOS.setState(st => ({
+    installed: st.installed.includes(id) ? st.installed : [...st.installed, id],
+  }));
 
 export const uninstall = (id: string) => useOS.setState(st => ({ installed: st.installed.filter(i => i !== id) }));
 
