@@ -1,0 +1,5 @@
+# LF everywhere, so Biome's format check gives the same answer on Windows as in CI.
+* text=auto eol=lf
+*.glb binary
+*.bin binary
+*.wasm binary
