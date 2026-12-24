@@ -37,7 +37,11 @@ export function WorldClock() {
           sub={zoneInfo(city.zone, now)}
           detail={
             <span className={s.cityTime}>
-              {now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: city.zone })}
+              {now.toLocaleTimeString("tr-TR", {
+                hour: "2-digit",
+                minute: "2-digit",
+                timeZone: city.zone,
+              })}
             </span>
           }
         />
@@ -50,7 +54,10 @@ export function Alarms() {
   const alarms = useOS(st => st.alarms);
   const [adding, setAdding] = useState(false);
   const [time, setTime] = useState("07:30");
-  const update = (id: string, on: boolean) => useOS.setState(st => ({ alarms: st.alarms.map(a => (a.id === id ? { ...a, on } : a)) }));
+  const update = (id: string, on: boolean) =>
+    useOS.setState(st => ({
+      alarms: st.alarms.map(a => (a.id === id ? { ...a, on } : a)),
+    }));
   const remove = (id: string) => useOS.setState(st => ({ alarms: st.alarms.filter(a => a.id !== id) }));
   const add = () => {
     useOS.setState(st => ({

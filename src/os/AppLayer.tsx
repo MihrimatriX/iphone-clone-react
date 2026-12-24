@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useTransform } from "motion/react";
 import { Component, type ReactNode, Suspense } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { appById } from "../apps/registry";
+import { type AppDef, appById } from "../apps/registry";
 import { token } from "../ui/motion";
 import s from "./AppLayer.module.css";
 import { homeSwipe } from "./Edges";
@@ -28,6 +28,17 @@ class AppBoundary extends Component<{ children: ReactNode }, { failed: boolean }
   override render() {
     return this.state.failed ? <div className={s.error}>Uygulama beklenmedik şekilde kapandı.</div> : this.props.children;
   }
+}
+
+/** An app's own UI, with its loading and crash screens; also what the App Switcher's cards show. */
+export function AppContent({ app }: { app: AppDef }) {
+  return (
+    <AppBoundary>
+      <Suspense fallback={<div className={s.loading} style={{ background: app.accent }} />}>
+        <app.Component />
+      </Suspense>
+    </AppBoundary>
+  );
 }
 
 /**
@@ -60,11 +71,7 @@ export function AppLayer() {
               transition: { ...appSpring("close"), opacity: { duration: 0.16, delay: 0.16 } },
             }}
           >
-            <AppBoundary>
-              <Suspense fallback={<div className={s.loading} style={{ background: app.accent }} />}>
-                <app.Component />
-              </Suspense>
-            </AppBoundary>
+            <AppContent app={app} />
           </motion.div>
         )}
       </AnimatePresence>

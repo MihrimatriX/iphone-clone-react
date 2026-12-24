@@ -7,6 +7,7 @@ import { haptic } from "../lib/haptics";
 import { cx } from "../lib/util";
 import { GlassDefs, refractionSupported } from "../ui/Glass";
 import { Icon } from "../ui/icons";
+import { AlwaysOn } from "./AlwaysOn";
 import { AppLayer } from "./AppLayer";
 import { AppSwitcher } from "./AppSwitcher";
 import { ControlCenter } from "./ControlCenter";
@@ -116,7 +117,9 @@ export function Shell() {
         style={{ opacity: os.screenOn ? 0 : 1, pointerEvents: os.screenOn ? "none" : "auto" }}
         onClick={() => useOS.getState().power()}
         aria-hidden={os.screenOn}
-      />
+      >
+        <AlwaysOn />
+      </div>
     </div>
   );
 }

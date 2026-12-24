@@ -6,14 +6,17 @@ import { haptic } from "../lib/haptics";
 import { clamp, screenScale } from "../lib/util";
 import { AppIcon } from "../ui/AppIcon";
 import { spring } from "../ui/motion";
+import { AppContent } from "./AppLayer";
 import s from "./AppSwitcher.module.css";
 import { shouldDismissCard } from "./gestures";
 import { useOS } from "./store";
 
 const CARD_STEP = 250;
+/** Cards this far down the list are off screen at first; they show an icon instead of a running app. */
+const LIVE_CARDS = 4;
 
 /** One recent app: drag up to close it, sideways to scroll, tap to reopen. */
-function Card({ id, rowX, count }: { id: string; rowX: MotionValue<number>; count: number }) {
+function Card({ id, index, rowX, count }: { id: string; index: number; rowX: MotionValue<number>; count: number }) {
   const app = appById(id);
   const y = useMotionValue(0);
   const gestureRef = useRef<HTMLDivElement>(null);
@@ -49,14 +52,17 @@ function Card({ id, rowX, count }: { id: string; rowX: MotionValue<number>; coun
         <AppIcon {...iconProps(app)} size={28} />
         {app.name}
       </span>
-      <button
-        className={s.preview}
-        style={{ background: app.accent }}
-        onClick={() => useOS.getState().launch(id)}
-        aria-label={`${app.name} uygulamasını aç`}
-      >
-        <AppIcon {...iconProps(app)} size={96} />
-      </button>
+      <div className={s.preview} style={{ background: app.accent }}>
+        {index < LIVE_CARDS && !app.noPreview ? (
+          <div className={s.page} inert>
+            <AppContent app={app} />
+          </div>
+        ) : (
+          <AppIcon {...iconProps(app)} size={96} />
+        )}
+        {/* Laid over the page, not around it: a button can't contain the app's own buttons. */}
+        <button className={s.open} onClick={() => useOS.getState().launch(id)} aria-label={`${app.name} uygulamasını aç`} />
+      </div>
     </motion.div>
   );
 }
@@ -75,8 +81,8 @@ export function AppSwitcher() {
       {recents.length === 0 && <p className={s.empty}>Açık uygulama yok</p>}
       <motion.div className={s.row} style={{ x: rowX }} initial={{ scale: 1.15 }} animate={{ scale: 1 }} transition={spring()}>
         <AnimatePresence>
-          {recents.map(id => (
-            <Card key={id} id={id} rowX={rowX} count={recents.length} />
+          {recents.map((id, i) => (
+            <Card key={id} id={id} index={i} rowX={rowX} count={recents.length} />
           ))}
         </AnimatePresence>
       </motion.div>

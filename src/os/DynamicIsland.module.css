@@ -16,6 +16,24 @@
   cursor: pointer;
 }
 
+/* The front camera, just visible in the black of the resting island. */
+.island::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 32%, rgba(150, 175, 255, 0.55) 0 6%, transparent 16%),
+    radial-gradient(circle, #1a2340 0 26%, #0b0f1c 44%, #07080c 68%, #111319 100%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.island[data-idle]::after {
+  opacity: 0.85;
+}
+
 .content {
   width: 100%;
   height: 100%;

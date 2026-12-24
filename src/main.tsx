@@ -48,7 +48,13 @@ function useShortcuts() {
   }, []);
 }
 
-const fitScale = () => Math.min(innerWidth / 390, innerHeight / 844) * (matchMedia("(pointer: coarse)").matches ? 1 : 0.94);
+/** On a computer the flat screen keeps a bezel and titanium band around it; on a phone it is the phone. */
+const framed = !matchMedia("(pointer: coarse)").matches;
+const fitScale = () => Math.min(innerWidth / 390, innerHeight / 844) * (framed ? 0.92 : 1);
+const BODY = {
+  borderRadius: 55,
+  boxShadow: "0 0 0 9px #050506, 0 0 0 10px #4d4842, 0 0 0 13px #a39b90, 0 0 0 14px #5f5952, 0 30px 80px 10px rgba(0, 0, 0, 0.6)",
+};
 
 /** 2D mode: the screen scaled to fit the viewport. */
 function FlatView() {
@@ -61,7 +67,7 @@ function FlatView() {
   return (
     <div style={{ position: "fixed", inset: 0, display: "grid", placeItems: "center", background: "var(--scene-bg)" }}>
       <div style={{ width: 390 * scale, height: 844 * scale }}>
-        <div style={{ transform: `scale(${scale})`, transformOrigin: "0 0" }}>
+        <div style={{ transform: `scale(${scale})`, transformOrigin: "0 0", width: 390, ...(framed && BODY) }}>
           <Shell />
         </div>
       </div>

@@ -66,6 +66,7 @@ export function DynamicIsland() {
   return (
     <motion.div
       className={s.island}
+      data-idle={activity === null || undefined}
       animate={size}
       transition={ISLAND_SPRING}
       role={canExpand ? "button" : undefined}

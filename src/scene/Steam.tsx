@@ -38,7 +38,7 @@ const fragmentShader = /* glsl */ `
     // Soft edges all round; fades in just above the coffee and thins out toward the top.
     smoke *= smoothstep(0.0, 0.2, vUv.x) * smoothstep(1.0, 0.8, vUv.x);
     smoke *= smoothstep(0.0, 0.12, vUv.y) * smoothstep(1.0, 0.45, vUv.y);
-    gl_FragColor = vec4(0.92, 0.88, 0.82, smoke * 0.6);
+    gl_FragColor = vec4(0.92, 0.88, 0.82, smoke * 0.32);
   }
 `;
 

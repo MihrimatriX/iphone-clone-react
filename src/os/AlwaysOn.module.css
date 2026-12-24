@@ -1,0 +1,27 @@
+.display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  background: #000;
+}
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  filter: saturate(0.7);
+}
+.clock {
+  position: relative;
+  opacity: 0.62;
+  text-shadow: none;
+}
+.count {
+  position: absolute;
+  bottom: 58px;
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.45;
+}

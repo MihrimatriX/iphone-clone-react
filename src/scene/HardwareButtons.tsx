@@ -3,13 +3,14 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useRef, useState } from "react";
 import type { Mesh } from "three";
 import { hardware } from "../os/hardware";
+import { TITANIUM } from "./geometry";
 
 /** Outer face of the model's side buttons (cm from the centre line), measured from its vertices. */
 const SIDE_X = 3.886;
 const SIZE = { thickness: 0.14, depth: 0.3, radius: 0.05 };
 const TRAVEL = 0.04;
-/** Black titanium, brushed along the long axis like the band it sits in. */
-const RING = { color: "#3a3a3c", metalness: 1, roughness: 0.3, anisotropy: 0.7, anisotropyRotation: Math.PI / 2, envMapIntensity: 2.4 };
+/** Titanium, brushed along the long axis like the band it sits in. */
+const RING = { ...TITANIUM, anisotropy: 0.7, anisotropyRotation: Math.PI / 2 };
 
 /** `visible`: only Camera Control is drawn here; the others are hit areas over the model's own buttons. */
 type ButtonSpec = { name: string; side: 1 | -1; y: number; length: number; press: () => void; visible?: boolean };
@@ -70,7 +71,7 @@ function HardwareButton({ side, y, length, press, visible }: ButtonSpec) {
       {visible && (
         <mesh position-x={side * (SIZE.thickness / 2 + 0.002)}>
           <boxGeometry args={[0.01, length - 0.22, SIZE.depth - 0.08]} />
-          <meshPhysicalMaterial color="#14161c" roughness={0.04} metalness={0.3} clearcoat={1} envMapIntensity={2} />
+          <meshPhysicalMaterial color="#14161c" roughness={0.04} metalness={0.3} clearcoat={1} />
         </mesh>
       )}
     </RoundedBox>

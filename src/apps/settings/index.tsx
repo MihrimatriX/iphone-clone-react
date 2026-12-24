@@ -13,7 +13,7 @@ import { About, Account, PROFILE, Wallpapers } from "./Pages";
 import s from "./Settings.module.css";
 
 type Page = "root" | "wallpaper" | "about" | "account";
-type BoolKey = "airplane" | "wifi" | "bluetooth" | "focus" | "sound" | "haptics" | "silent" | "dark" | "lowPower";
+type BoolKey = "airplane" | "wifi" | "bluetooth" | "focus" | "sound" | "haptics" | "silent" | "dark" | "alwaysOn" | "lowPower";
 type Entry = { label: string; icon: IconName; color: string; k?: BoolKey; go?: Page };
 const TEXT_SCALE = { min: 0.85, max: 1.3 };
 
@@ -27,6 +27,7 @@ const E = {
   haptics: { label: "Dokunsal Geri Bildirim", icon: "hand", color: "#ff2d55", k: "haptics" },
   silent: { label: "Sessiz Mod", icon: "bellSlash", color: "var(--red)", k: "silent" },
   dark: { label: "Karanlık Mod", icon: "textSize", color: "var(--tint)", k: "dark" },
+  alwaysOn: { label: "Her Zaman Açık Ekran", icon: "lock", color: "#5e5ce6", k: "alwaysOn" },
   lowPower: { label: "Düşük Güç Modu", icon: "bolt", color: "var(--green)", k: "lowPower" },
   wallpaper: { label: "Duvar Kağıdı", icon: "palette", color: "#32ade6", go: "wallpaper" },
   about: { label: "Hakkında", icon: "info", color: "var(--gray)", go: "about" },
@@ -114,7 +115,7 @@ export default function Settings() {
           </Section>
           <Section>{[E.focus].map(row)}</Section>
           <Section header="Ekran ve Parlaklık">
-            {[E.dark].map(row)}
+            {[E.dark, E.alwaysOn].map(row)}
             <Row
               label={<Slider label="Parlaklık" value={os.brightness} ends={["sun", "sun"]} onChange={brightness => set({ brightness })} />}
             />

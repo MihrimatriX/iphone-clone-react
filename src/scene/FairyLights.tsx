@@ -5,7 +5,9 @@ import { glowTexture } from "./textures";
 
 /** Two swags of warm bulbs pinned along the wall above the desk. */
 const STRING = { from: -62, to: 62, swags: 2, top: 17, sag: 4, bulbs: 15, z: DESK.front - DESK.d + 2.5 };
-const WARM = "#ffc77a";
+const WARM = "#ffb45e";
+/** Filament colour: just short of white, so the halo carries the warmth. */
+const FILAMENT = "#ffe6bd";
 
 /** Points along each swag: a sine dip between pins approximates the hanging catenary. */
 function stringPoints(): Vector3[] {
@@ -20,7 +22,7 @@ function stringPoints(): Vector3[] {
   return points;
 }
 
-/** Warm fairy lights: a dark wire, glowing bulbs with soft halos, and two faint lights washing the wall. */
+/** Warm fairy lights: a dark wire, and glowing bulbs with soft halos. Their light on the wall is in Lights. */
 export function FairyLights() {
   const { curve, bulbs } = useMemo(() => {
     const points = stringPoints();
@@ -37,16 +39,22 @@ export function FairyLights() {
       {bulbs.map(p => (
         <group key={p.x} position={[p.x, p.y - 0.5, p.z + 0.3]}>
           <mesh>
-            <sphereGeometry args={[0.32, 12, 12]} />
-            <meshStandardMaterial color="#fff2d8" emissive={WARM} emissiveIntensity={4} />
+            <sphereGeometry args={[0.24, 16, 12]} />
+            <meshBasicMaterial color={FILAMENT} toneMapped={false} fog={false} />
           </mesh>
-          <sprite scale={[3.4, 3.4, 1]}>
-            <spriteMaterial map={glow} color={WARM} blending={AdditiveBlending} depthWrite={false} transparent opacity={0.55} />
+          <sprite scale={[6, 6, 1]}>
+            <spriteMaterial
+              map={glow}
+              color={WARM}
+              blending={AdditiveBlending}
+              depthWrite={false}
+              transparent
+              opacity={0.5}
+              toneMapped={false}
+              fog={false}
+            />
           </sprite>
         </group>
-      ))}
-      {[-31, 31].map(x => (
-        <pointLight key={x} position={[x, STRING.top - 6, STRING.z + 3]} intensity={60} distance={45} color={WARM} />
       ))}
     </group>
   );

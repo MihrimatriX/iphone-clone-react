@@ -61,7 +61,12 @@ export function buzz(pattern: number[]) {
   if (!out) return;
   let at = 0;
   pattern.forEach((ms, i) => {
-    if (i % 2 === 0) tone(out, 150, Math.min(120, Math.max(40, ms)), { type: "square", gain: 0.05, delay: at });
+    if (i % 2 === 0)
+      tone(out, 150, Math.min(120, Math.max(40, ms)), {
+        type: "square",
+        gain: 0.05,
+        delay: at,
+      });
     at += ms;
   });
 }

@@ -2,15 +2,23 @@ import { Html } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { type ReactNode, type RefObject, Suspense, useEffect, useMemo, useRef } from "react";
 import { type Group, Matrix4 } from "three";
-import { useOS } from "../os/store";
+import { useShallow } from "zustand/react/shallow";
+import { appById } from "../apps/registry";
+import { alwaysOnActive } from "../os/sleep";
+import { type OS, useOS } from "../os/store";
+import { wallpaperOf } from "../os/wallpapers";
 import { PHONE, PX, REFLECTION_ONLY, roundedRect, SCREEN, SCREEN_LAYER } from "./geometry";
 import { HardwareButtons } from "./HardwareButtons";
 import { IPhone } from "./IPhone";
-import { RevealFrame } from "./RevealFrame";
+import { Warm } from "./Warm";
 
 const SHAKE = { freq: 42, decay: 12 };
-/** Cool spill from the lit screen onto the stand and desk, scaled by brightness. */
-const GLOW = { intensity: 6, distance: 14, color: "#b9c6ff" };
+/** The lit screen is a real area light on the stand and desk, scaled by brightness. */
+const GLOW = { intensity: 2.2, alwaysOn: 0.04, darkApp: "#aab4c8", lightApp: "#ffffff" };
+/** The flash LED's light, thrown out of the back. */
+const FLASH = { position: [0.62, 6.96, -0.95] as const, intensity: 40, distance: 14, color: "#fff2d8" };
+/** Cover glass is anti-reflective: over a lit screen the room is barely there, over a dark one it is a black mirror. */
+const GLASS = { lit: 0.1, off: 1 };
 /** Quiet time after the last camera move before the screen is re-rasterised crisp. */
 const SETTLE_MS = 180;
 
@@ -33,15 +41,24 @@ function usePinnedRasterWhileMoving(layer: RefObject<HTMLDivElement | null>) {
   });
 }
 
+/** What the screen and flash give off right now: the open app's page, or the wallpaper's own colour. */
+function screenLight(os: OS) {
+  const app = os.locked ? undefined : appById(os.openApp);
+  let glowColor = wallpaperOf(os.wallpaper).glow;
+  if (app) glowColor = app.dark || os.dark ? GLOW.darkApp : GLOW.lightApp;
+  const asleep = alwaysOnActive(os) ? GLOW.alwaysOn : 0;
+  return { lit: os.screenOn, glow: os.screenOn ? os.brightness : asleep, glowColor, flashlight: os.flashlight };
+}
+
 /** The phone, centred on its origin: the iPhone model with the live DOM screen in place of its display, plus buttons. */
-export function Phone({ screen, portal, onLoad }: { screen: ReactNode; portal: RefObject<HTMLElement>; onLoad?: () => void }) {
+export function Phone({ screen, portal, onReady }: { screen: ReactNode; portal: RefObject<HTMLElement>; onReady?: () => void }) {
   const group = useRef<Group>(null);
   const layer = useRef<HTMLDivElement>(null);
   usePinnedRasterWhileMoving(layer);
   const invalidate = useThree(s => s.invalidate);
-  const glow = useOS(s => (s.screenOn ? s.brightness : 0));
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `glow` is a trigger: redraw the demand-driven canvas when the screen dims.
-  useEffect(() => invalidate(), [glow, invalidate]);
+  const { lit, glow, glowColor, flashlight } = useOS(useShallow(screenLight));
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the light values are triggers: redraw the demand-driven canvas when they change.
+  useEffect(() => invalidate(), [lit, glow, glowColor, flashlight, invalidate]);
   const screenHole = useMemo(() => roundedRect(SCREEN.w, SCREEN.h, SCREEN.radius), []);
 
   // frameloop="demand": a haptic impulse has to request frames itself.
@@ -69,17 +86,26 @@ export function Phone({ screen, portal, onLoad }: { screen: ReactNode; portal: R
 
   return (
     <group ref={group}>
-      <Suspense fallback={<RevealFrame onReveal={onLoad} />}>
-        <IPhone />
+      <Suspense fallback={null}>
+        <Warm onReady={onReady}>
+          <IPhone />
+          <HardwareButtons />
+          {/*
+            Cover glass over the DOM screen. The canvas sits above the DOM (occlude="blending"), so a black,
+            reflection-only layer here adds highlights on top of the live screen: the lamp, the room, Fresnel at grazing angles.
+          */}
+          <mesh position-z={PHONE.d / 2 + 0.03} raycast={() => null}>
+            <shapeGeometry args={[screenHole, 24]} />
+            <meshPhysicalMaterial
+              color="#000"
+              roughness={0.06}
+              metalness={0}
+              specularIntensity={lit ? GLASS.lit : GLASS.off}
+              {...REFLECTION_ONLY}
+            />
+          </mesh>
+        </Warm>
       </Suspense>
-      {/*
-        Cover glass over the DOM screen. The canvas sits above the DOM (occlude="blending"), so a black,
-        reflection-only layer here adds highlights on top of the live screen: the lamp, the room, Fresnel at grazing angles.
-      */}
-      <mesh position-z={PHONE.d / 2 + 0.03} raycast={() => null}>
-        <shapeGeometry args={[screenHole, 24]} />
-        <meshPhysicalMaterial color="#000" roughness={0.1} metalness={0} {...REFLECTION_ONLY} />
-      </mesh>
       <Html
         ref={layer}
         wrapperClass={SCREEN_LAYER}
@@ -95,9 +121,15 @@ export function Phone({ screen, portal, onLoad }: { screen: ReactNode; portal: R
       >
         {screen}
       </Html>
-      {/* Below the screen, so its mirror image in the cover glass falls off the screen. */}
-      <pointLight position={[0, -PHONE.h / 2 - 1.5, 2.5]} {...GLOW} intensity={GLOW.intensity * glow} />
-      <HardwareButtons />
+      {/* Area lights shine along −z; the half turn points this one out of the screen. */}
+      <rectAreaLight
+        args={[undefined, undefined, SCREEN.w, SCREEN.h]}
+        color={glowColor}
+        intensity={GLOW.intensity * glow}
+        position-z={PHONE.d / 2 + 0.05}
+        rotation-y={Math.PI}
+      />
+      <pointLight {...FLASH} intensity={flashlight ? FLASH.intensity : 0} />
     </group>
   );
 }
